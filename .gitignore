@@ -1,2 +1,12 @@
-.pio
+# General
+.DS_Store
 .vscode
+
+# PlatformIO
+.pio
+
+# Python
+__pycache__
+.venv/
+dist/
+build/

@@ -5,7 +5,7 @@
 - **Motor Driver:** DQ542MA
 - **Microcontroller:** Arduino UNO R3
 
-## Pin Configuration
+### Pin Configuration
 
 | Motor | Driver Pin    | Arduino Pin   |
 | -     | -             | -             |
@@ -17,3 +17,14 @@
 | Y     | PUL-          | GND           |
 | Y     | DIR+          | 5             |
 | Y     | DIR-          | GND           |
+
+### Motor Driver Switch Configuration
+
+- **SW1: OFF**
+- SW2: ON
+- SW3: ON
+- **SW4: OFF**
+- **SW5: OFF**
+- SW6: ON
+- SW7: ON
+- SW8: ON

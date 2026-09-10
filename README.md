@@ -2,21 +2,27 @@
 
 ## Hardware
 
-- **Motor Driver:** DQ542MA
 - **Microcontroller:** Arduino UNO R3
+- **Motor Driver:** DQ542MA
+- **Joystick:** KY-023
 
 ### Pin Configuration
 
-| Motor | Driver Pin    | Arduino Pin   |
-| -     | -             | -             |
-| X     | PUL+          | 2             |
-| X     | PUL-          | GND           |
-| X     | DIR+          | 3             |
-| X     | DIR-          | GND           |
-| Y     | PUL+          | 4             |
-| Y     | PUL-          | GND           |
-| Y     | DIR+          | 5             |
-| Y     | DIR-          | GND           |
+| Module Name       | Module Pin    | Arduino Pin   |
+| -                 | -             | -             |
+| DQ542MA (x-axis)  | PUL+          | 2             |
+| DQ542MA (x-axis)  | PUL-          | GND           |
+| DQ542MA (x-axis)  | DIR+          | 3             |
+| DQ542MA (x-axis)  | DIR-          | GND           |
+| DQ542MA (y-axis)  | PUL+          | 4             |
+| DQ542MA (y-axis)  | PUL-          | GND           |
+| DQ542MA (y-axis)  | DIR+          | 5             |
+| DQ542MA (y-axis)  | DIR-          | GND           |
+| KY-023            | GND           | GND           |
+| KY-023            | 5V            | 5V            |
+| KY-023            | VRx           | A0            |
+| KY-023            | VRy           | A1            |
+| KY-023            | SW            | 6             |
 
 ### Motor Driver Switch Configuration
 

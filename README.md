@@ -4,7 +4,7 @@
 
 - **Microcontroller:** Arduino UNO R3
 - **Motor Driver:** DQ542MA
-- **Joystick:** KY-023
+- **Joystick:** [KY-023](https://www.amazon.com/dp/B0DH2G1PVP)
 
 ### Pin Configuration
 

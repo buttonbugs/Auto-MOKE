@@ -52,4 +52,4 @@ The communication between the Arduino UNO and the computer is through serial. It
 | Quantity      | Example       | Unit              | Data Type |
 | -             | -             | -                 | -         |
 | Coordinates   | X-10 Y5       | steps             | `int32_t` |
-| Feed rates    | F1000         | steps per second  | `int32_t` |
+| Feed rates    | F1000         | steps per second  | `uint32_t`|

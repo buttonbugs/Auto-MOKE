@@ -34,3 +34,22 @@
 - SW6: ON
 - SW7: ON
 - SW8: ON
+
+## Communication Protocol
+
+The communication between the Arduino UNO and the computer is through serial. It is a text-based communication (ASCII) with a baud rate is `115200`. The messages sent from the computer to the Arduino UNO use standard **g-code** syntax, while the messages sent from the Arduino UNO to the computer use `x,y` format (no space). Each mesage ends with a new line (`\n`).
+
+### G-Code Table
+
+| Code  | Description                                   | Code_Example              |
+| -     | -                                             | -                         |
+| G0    | Rapid move                                    | G0 X-10 Y5 F1000          |
+| G1    | Slow move                                     | G1 X20 Y2 F200            |
+| G92   | Set current position as a new coordinate.     | G92 X0 Y0 Z0              |
+
+### Units
+
+| Quantity      | Example       | Unit              | Data Type |
+| -             | -             | -                 | -         |
+| Coordinates   | X-10 Y5       | steps             | `int32_t` |
+| Feed rates    | F1000         | steps per second  | `int32_t` |

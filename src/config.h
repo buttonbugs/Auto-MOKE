@@ -1,6 +1,16 @@
 #ifndef CONFIG_HEADER_GUARD
 #define CONFIG_HEADER_GUAR
 
+/* ------------ Direction Configuration ------------ */
+// Stepper Motor
+#define FLIP_MOTOR_X false
+#define FLIP_MOTOR_Y false
+
+// Joystick
+#define FLIP_JOYSTICK_X false
+#define FLIP_JOYSTICK_Y false
+#define SWAP_JOYSTICK_XY false
+
 /* ------------ Pin Configuration ------------ */
 // Motor
 #define MOTOR_X_PUL 5
@@ -13,7 +23,7 @@
 #define JOYSTICK_Y A2
 #define JOYSTICK_SW A4
 
-/* ------------ Stepping ------------ */
+/* ------------ Stepping Configuration ------------ */
 #define DEFAULT_HALF_STEP_PER_SECOND 1
 #define TOTAL_STEP_X 7650
 

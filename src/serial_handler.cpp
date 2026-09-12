@@ -19,7 +19,7 @@ bool gcode_f_included = false;
 // Inherited Settings
 bool absolute_mode = true;
 int inherited_rapid_feed_rate = 500;
-int inherited_slow_feed_rate = 500;
+int inherited_slow_feed_rate = 100;
 
 // Pointers
 int* current_x_p = nullptr;

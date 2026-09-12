@@ -118,7 +118,5 @@ if __name__ == "__main__":
     time.sleep(1)
     command_handler.move(300, 300, relative=True)
     time.sleep(2)
-    command_handler.set_current_position(100, 100)
-    time.sleep(2)
     command_handler.move(0, 0)
     time.sleep(4)

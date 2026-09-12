@@ -29,5 +29,6 @@
 /* ------------ Stepping Configuration ------------ */
 #define DEFAULT_HALF_STEP_PER_SECOND 1
 #define TOTAL_STEP_X 7650
+#define DIRECTION_SETUP_TIME_MS 10      // The direction setup time of DQ542MA is 5 ms
 
 #endif

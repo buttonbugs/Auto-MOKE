@@ -10,19 +10,19 @@
 
 | Module Name       | Module Pin    | Arduino Pin   |
 | -                 | -             | -             |
-| DQ542MA (x-axis)  | PUL+          | 2             |
+| DQ542MA (x-axis)  | PUL+          | 5             |
 | DQ542MA (x-axis)  | PUL-          | GND           |
-| DQ542MA (x-axis)  | DIR+          | 3             |
+| DQ542MA (x-axis)  | DIR+          | 4             |
 | DQ542MA (x-axis)  | DIR-          | GND           |
-| DQ542MA (y-axis)  | PUL+          | 4             |
+| DQ542MA (y-axis)  | PUL+          | 7             |
 | DQ542MA (y-axis)  | PUL-          | GND           |
-| DQ542MA (y-axis)  | DIR+          | 5             |
+| DQ542MA (y-axis)  | DIR+          | 6             |
 | DQ542MA (y-axis)  | DIR-          | GND           |
 | KY-023            | GND           | GND           |
 | KY-023            | 5V            | 5V            |
 | KY-023            | VRx           | A0            |
-| KY-023            | VRy           | A1            |
-| KY-023            | SW            | 6             |
+| KY-023            | VRy           | A2            |
+| KY-023            | SW            | A4            |
 
 ### Motor Driver Switch Configuration
 

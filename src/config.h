@@ -13,4 +13,8 @@
 #define JOYSTICK_Y A2
 #define JOYSTICK_SW A4
 
+/* ------------ Stepping ------------ */
+#define DEFAULT_HALF_STEP_PER_SECOND 1
+#define TOTAL_STEP_X 7650
+
 #endif

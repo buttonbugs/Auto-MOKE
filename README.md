@@ -43,13 +43,13 @@ The communication between the Arduino UNO and the computer is through serial. It
 
 | Code  | Description                                   | Code_Example              |
 | -     | -                                             | -                         |
-| G0    | Rapid move                                    | G0 X-10 Y5 F1000          |
-| G1    | Slow move                                     | G1 X20 Y2 F200            |
-| G92   | Set current position as a new coordinate.     | G92 X0 Y0 Z0              |
+| G0    | Rapid move (Default feed rate (F) is 500)     | G0 X-10 Y5 F500           |
+| G1    | Slow move                                     | G1 X20 Y2 F500            |
+| G92   | Set current position as a new coordinate.     | G92 X0 Y0                 |
 
 ### Units
 
 | Quantity      | Example       | Unit              | Data Type |
 | -             | -             | -                 | -         |
-| Coordinates   | X-10 Y5       | steps             | `int32_t` |
-| Feed rates    | F1000         | steps per second  | `uint32_t`|
+| Coordinates   | X-10 Y5       | steps             | `int`     |
+| Feed rates    | F1000         | steps per second  | `int`     |

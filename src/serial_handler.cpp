@@ -12,6 +12,9 @@ int gcode_x = 0;
 int gcode_y = 0;
 int gcode_f = 0;
 
+bool gcode_x_negative = false;
+bool gcode_y_negative = false;
+
 bool gcode_x_included = false;
 bool gcode_y_included = false;
 bool gcode_f_included = false;
@@ -56,6 +59,14 @@ void apply_motor_status() {
 }
 
 void apply_gcode() {
+    // Check negative sign
+    if (gcode_x_negative) {
+        gcode_x *= -1;
+    }
+    if (gcode_y_negative) {
+        gcode_y *= -1;
+    }
+
     switch (gcode_primary_command_letter) {
         case 'G':
             switch (gcode_primary_command) {
@@ -130,6 +141,9 @@ void reset_temporary_variables() {
     gcode_y = 0;
     gcode_f = 0;
 
+    gcode_x_negative = false;
+    gcode_y_negative = false;
+
     gcode_x_included = false;
     gcode_y_included = false;
     gcode_f_included = false;
@@ -153,6 +167,20 @@ void check_serial() {
             last_letter = incoming_byte;
             if (last_letter == 'G' || last_letter == 'M') {
                 gcode_primary_command_letter = last_letter;
+            }
+
+        } else if (incoming_byte == '-') {
+            switch (last_letter) {
+                case 'X':
+                    gcode_x_negative = true;
+                    break;
+
+                case 'Y':
+                    gcode_y_negative = true;
+                    break;
+
+                default:
+                    break;
             }
 
         } else if (incoming_byte >= '0' && incoming_byte <= '9') {

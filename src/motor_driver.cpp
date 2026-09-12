@@ -3,6 +3,7 @@
 
 bool motor_direction_x = true;
 bool motor_direction_y = true;
+bool print_coordinate = false;
 
 void init_motor_driver() {
 
@@ -33,7 +34,10 @@ void motor_stepping(int* current_x, int* current_y, int target_x, int target_y) 
             digitalWrite(MOTOR_X_PUL, HIGH);
             if (target_x > *current_x) {
                 (*current_x)++;
+            } else {
+                (*current_x)--;
             }
+            print_coordinate = true;
         }
     }
 
@@ -51,7 +55,18 @@ void motor_stepping(int* current_x, int* current_y, int target_x, int target_y) 
             digitalWrite(MOTOR_Y_PUL, HIGH);
             if (target_y > *current_y) {
                 (*current_y)++;
+            } else {
+                (*current_y)--;
             }
+            print_coordinate = true;
         }
+    }
+
+    // Print coordinate
+    if (print_coordinate) {
+        print_coordinate = false;
+        Serial.print(*current_x);
+        Serial.print(",");
+        Serial.println(*current_y);
     }
 }

@@ -89,16 +89,8 @@ class CommandHandler:
         if relative:
             self.writeline("G90")
 
-    def set_current_position(self, x: int = None, y: int = None):
-        message = "G92 "
-
-        if x != None:
-            message += f"X{x} "
-
-        if y != None:
-            message += f"Y{y} "
-
-        self.writeline(message)
+    def set_current_position(self, x: int = 0, y: int = 0):
+        self.writeline(f"G92 X{x} Y{y}")
 
 if __name__ == "__main__":
 

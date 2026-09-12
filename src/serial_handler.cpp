@@ -109,6 +109,11 @@ void apply_gcode() {
                     *target_x_p = gcode_x;
                     *current_y_p = gcode_y;
                     *target_y_p = gcode_y;
+
+                    // Send coordinate
+                    Serial.print(*current_x_p);
+                    Serial.print(",");
+                    Serial.println(*current_y_p);
                     break;
 
                 default:

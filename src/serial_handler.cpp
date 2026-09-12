@@ -105,14 +105,10 @@ void apply_gcode() {
 
                 case 92:
                     // Set current position as a new coordinate.
-                    if (gcode_x_included) {
-                        *current_x_p = gcode_x;
-                        *target_x_p = gcode_x;
-                    }
-                    if (gcode_y_included) {
-                        *current_y_p = gcode_y;
-                        *target_y_p = gcode_y;
-                    }
+                    *current_x_p = gcode_x;
+                    *target_x_p = gcode_x;
+                    *current_y_p = gcode_y;
+                    *target_y_p = gcode_y;
                     break;
 
                 default:

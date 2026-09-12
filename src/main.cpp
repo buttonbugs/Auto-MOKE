@@ -23,6 +23,7 @@ void setup() {
     Serial.begin(BAUD_RATE);
     init_serial_handler(&current_x, &current_y, &target_x, &target_y, &feed_rate);
     init_motor_driver();
+    Serial.println("0,0");
 }
 
 void loop() {

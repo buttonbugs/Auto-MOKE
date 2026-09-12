@@ -55,3 +55,14 @@ The communication between the Arduino UNO and the computer is through serial. It
 | -             | -             | -                 | -         |
 | Coordinates   | X-10 Y5       | steps             | `int`     |
 | Feed rates    | F1000         | steps per second  | `int`     |
+
+## User Interface
+
+### Installation
+
+```bash
+pip install pyserial
+pip install tk
+pip install numpy
+pip install matplotlib
+```

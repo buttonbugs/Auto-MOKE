@@ -33,7 +33,7 @@ void loop() {
 
 
     // update motor
-    if (millis() - last_motor_half_step_timestamp >= DEFAULT_HALF_STEP_PER_SECOND) {
+    if (millis() - last_motor_half_step_timestamp >= max(MIN_HALF_STEP_PER_SECOND, 1000 / (feed_rate * 2))) {
         last_motor_half_step_timestamp = millis();
         motor_stepping(&current_x, &current_y, target_x, target_y);
     }

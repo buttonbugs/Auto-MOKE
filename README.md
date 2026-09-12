@@ -45,6 +45,8 @@ The communication between the Arduino UNO and the computer is through serial. It
 | -     | -                                             | -                         |
 | G0    | Rapid move (Default feed rate (F) is 500)     | G0 X-10 Y5 F500           |
 | G1    | Slow move                                     | G1 X20 Y2 F500            |
+| G90   | Absolute mode ( default )                     | G90                       |
+| G91   | Relative mode                                 | G91                       |
 | G92   | Set current position as a new coordinate.     | G92 X0 Y0                 |
 
 ### Units

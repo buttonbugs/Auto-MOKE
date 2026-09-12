@@ -1,5 +1,5 @@
-#ifndef CONFIG_HEADER_GUARD
-#define CONFIG_HEADER_GUAR
+#ifndef CONFIG
+#define CONFIG
 
 /* ------------ Direction Configuration ------------ */
 // Stepper Motor
@@ -10,6 +10,9 @@
 #define FLIP_JOYSTICK_X false
 #define FLIP_JOYSTICK_Y false
 #define SWAP_JOYSTICK_XY false
+
+/* ------------ Serial Configuration ------------ */
+#define BAUD_RATE 115200
 
 /* ------------ Pin Configuration ------------ */
 // Motor

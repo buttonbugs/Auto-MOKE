@@ -28,12 +28,12 @@ int* target_x_p = nullptr;
 int* target_y_p = nullptr;
 int* feed_rate_p = nullptr;
 
-void init_serial_handler(int* current_x_p, int* current_y_p, int* target_x_p, int* target_y_p, int* feed_rate_p) {
-    current_x_p = current_x_p;
-    current_y_p = current_y_p;
-    target_x_p = target_x_p;
-    target_y_p = target_y_p;
-    feed_rate_p = feed_rate_p;
+void init_serial_handler(int* current_x, int* current_y, int* target_x, int* target_y, int* feed_rate) {
+    current_x_p = current_x;
+    current_y_p = current_y;
+    target_x_p = target_x;
+    target_y_p = target_y;
+    feed_rate_p = feed_rate;
 }
 
 void apply_motor_status() {

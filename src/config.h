@@ -27,7 +27,7 @@
 #define JOYSTICK_SW A4
 
 /* ------------ Stepping Configuration ------------ */
-#define MIN_HALF_STEP_PER_SECOND 1
+#define MIN_SECONDS_PER_HALF_STEP 1
 #define TOTAL_STEP_X 7650
 #define DIRECTION_SETUP_TIME_MS 10      // The direction setup time of DQ542MA is 5 ms
 

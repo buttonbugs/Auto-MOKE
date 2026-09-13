@@ -15,7 +15,7 @@ int target_x = 0;
 int target_y = 0;
 
 // Timing
-int feed_rate = 500;        // (full) steps per second
+int feed_rate = MAX_FEED_RATE;        // (full) steps per second
 uint32_t last_motor_half_step_timestamp = 0;
 
 /* ------------ Functions ------------ */

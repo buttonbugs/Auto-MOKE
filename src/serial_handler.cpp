@@ -1,4 +1,5 @@
 #include <Arduino.h>
+#include "config.h"
 
 // Letter parsing
 char incoming_byte = 0;                         // 0-255
@@ -21,7 +22,7 @@ bool gcode_f_included = false;
 
 // Inherited Settings
 bool absolute_mode = true;
-int inherited_rapid_feed_rate = 500;
+int inherited_rapid_feed_rate = MAX_FEED_RATE;
 int inherited_slow_feed_rate = 100;
 
 // Pointers

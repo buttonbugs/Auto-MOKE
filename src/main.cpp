@@ -6,6 +6,7 @@
 #include "config.h"
 #include "serial_handler.h"
 #include "motor_driver.h"
+#include "joystick.h"
 
 /* ------------ Variables ------------ */
 // Motor status
@@ -23,17 +24,18 @@ void setup() {
     Serial.begin(BAUD_RATE);
     init_serial_handler(&current_x, &current_y, &target_x, &target_y, &feed_rate);
     init_motor_driver();
+    init_joystick();
     Serial.println("0,0");
 }
 
 void loop() {
-    // check serial
+    // Check serial
     check_serial();
 
-    // check joystick
+    // Read joystick
+    read_joystick(current_x, current_y, &target_x, &target_y, &feed_rate);
 
-
-    // update motor
+    // Update motor
     if (millis() - last_motor_half_step_timestamp >= max(MIN_MS_PER_HALF_STEP, 1000 / (feed_rate * 2))) {
         last_motor_half_step_timestamp = millis();
         motor_stepping(&current_x, &current_y, target_x, target_y);

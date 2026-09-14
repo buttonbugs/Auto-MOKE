@@ -16,7 +16,7 @@ void init_joystick() {
 
 float read_joystick_axis(uint8_t pin, bool flip_direction) {
     int raw_data = analogRead(pin);     // 0-1023
-    if (abs(raw_data - 255) < JOYSTICK_DEADZONE) {
+    if (abs(raw_data - 512) > JOYSTICK_DEADZONE) {
         float mapped_feed_rate = mapf(raw_data, 0, 1023, -1.0f, 1.0f);
         if (flip_direction) {
             mapped_feed_rate = -mapped_feed_rate;

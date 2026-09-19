@@ -10,3 +10,6 @@ __pycache__
 .venv/
 dist/
 build/
+
+# Sensitive/Configuration Files
+config.py

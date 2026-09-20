@@ -2,11 +2,12 @@ import pyvisa, time
 import atexit                   # For cleanup functions, such as turning off the output, disconnecting to the devices
 
 DEFAULT_TIME_OUT = 5000
-DEFAULT_GPIB_KEPCO = 'GPIB0::6::INSTR'
-DEFAULT_GPIB_KEITHLEY220 = 'GPIB0::22::INSTR'
-DEFAULT_GPIB_KEITHLEY2000 = 'GPIB0::16::INSTR'
-DEFAULT_GPIB_KEITHLEY2400 = 'GPIB0::24::INSTR'
-DEFAULT_GPIB_PICOSECOND10070A = 'GPIB0::3::INSTR'
+DEFAULT_GPIB_KEITHLEY220        = 'GPIB0::22::INSTR'
+DEFAULT_GPIB_KEITHLEY2000       = 'GPIB0::16::INSTR'
+DEFAULT_GPIB_KEITHLEY2400       = 'GPIB0::24::INSTR'
+DEFAULT_GPIB_KEPCO              = 'GPIB0::6::INSTR'
+DEFAULT_GPIB_LAKESHORE450       = 'GPIB0::8::INSTR'
+DEFAULT_GPIB_PICOSECOND10070A   = 'GPIB0::3::INSTR'
 
 # create a more user-friendly expression
 ON = True
@@ -344,13 +345,13 @@ class KepcoPowerSupply:
                 query_str = "MEAS:VOLT?"
 
         if raise_error:
-            voltage_str = self.instr.query(query_str)
-            return float(voltage_str), voltage_str
+            result_str = self.instr.query(query_str)
+            return float(result_str), result_str
 
         # (else)
         try:
-            voltage_str = self.instr.query(query_str)
-            return float(voltage_str), voltage_str
+            result_str = self.instr.query(query_str)
+            return float(result_str), result_str
         except:
             print("read() Error")
             return 0.0, ''
@@ -372,19 +373,74 @@ class KepcoPowerSupply:
         self.output(OFF)
         self.instr.close()      # Close the session (Disconnect the instrument)
 
+class LakeShore450:
+    """
+    Lake Shore 450 Gaussmeter
+
+    Args:
+        GPIB (str): The GPIB of the instrument (e.g., `GPIB0::8::INSTR`).
+        baud_rate (int): Baud rate of the instrument (300 or 9600, see your front panel setting).
+
+    Returns:
+        LakeShore450Gaussmeter: The Instrument
+    """
+
+    def __init__(self, GPIB = DEFAULT_GPIB_LAKESHORE450, baud_rate = 300):
+        # Open the connection to the Lake Shore 450
+        self.instr = rm.open_resource(GPIB)
+
+        # Configure serial communication attributes to match the Lake Shore 450
+        self.instr.baud_rate = baud_rate
+        self.instr.data_bits = 7
+        self.instr.parity = pyvisa.constants.Parity.odd
+        self.instr.stop_bits = pyvisa.constants.StopBits.one
+
+        # Crucial for terminating messages correctly
+        self.instr.read_termination = '\r\n'
+        self.instr.write_termination = '\r\n'
+
+        # Wait
+        time.sleep(0.5)
+
+        # Clean up
+        atexit.register(self.cleanup)
+
+    def read(self, raise_error: bool = False):
+        """ Returns magnetic field in kG """
+        if raise_error:
+            result_str = self.instr.query('FIELD?')
+            return float(result_str), result_str
+
+        # (else)
+        try:
+            result_str = self.instr.query('FIELD?')
+            return float(result_str), result_str
+        except:
+            print("read() Error")
+            return 0.0, ''
+        
+    def cleanup(self):
+        self.instr.close()      # Close the session (Disconnect the instrument)
 
 if __name__ == "__main__":
+
     mykepco = KepcoPowerSupply()
+    mygaussmeter = LakeShore450()
+
     time.sleep(1)
     print(mykepco.read())
+    print(mygaussmeter.read())
     mykepco.write(5)
     mykepco.output(ON)
     print(mykepco.read())
-    print(mykepco.read("VOLT"))
+    print(mygaussmeter.read())
     time.sleep(1)
     print(mykepco.read())
+    print(mygaussmeter.read())
     time.sleep(1)
     mykepco.write(0)
     print(mykepco.read())
+    print(mygaussmeter.read())
     time.sleep(2)
     print(mykepco.read())
+    print(mygaussmeter.read())

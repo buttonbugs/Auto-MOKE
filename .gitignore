@@ -13,3 +13,6 @@ build/
 
 # Sensitive/Configuration Files
 config.py
+
+# Notes
+notes/

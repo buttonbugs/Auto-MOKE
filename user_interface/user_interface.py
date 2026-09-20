@@ -39,7 +39,11 @@ class UserInterface(tkinter.Tk):
         self.refresh_GPIB_list()
         self.refresh_workfile_list()
 
-    # Scan device
+    def refresh(self):
+
+        self.refresh_GPIB_list()
+        self.refresh_workfile_list()
+
     def refresh_GPIB_list(self):
 
         # Get GPIB list
@@ -134,6 +138,10 @@ class UserInterface(tkinter.Tk):
         self.input_workfile = ttk.Combobox(self.frame_file, values=[], state="readonly")      # Setting state="readonly" prevents the user from typing their own custom text
         self.input_workfile.grid(row=3, column=5, sticky="nsew", padx=5)
 
+        self.label_refresh = tkinter.Label(self.frame_file, text="GPIB & workfile list", anchor="w")
+        self.label_refresh.grid(row=0, column=5, sticky="nsew", padx=5)
+        self.input_refresh = tkinter.Button(self.frame_file, text="Refresh", command=self.refresh)
+        self.input_refresh.grid(row=1, column=5, sticky="nsew", padx=5)
 
         # ------------ Right Frame ------------
 

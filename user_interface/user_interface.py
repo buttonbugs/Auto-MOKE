@@ -28,28 +28,32 @@ enable_script = False
 
 rm = pyvisa.ResourceManager()
 
-""" ------------ Events ------------ """
-# Scan device
-def refresh_GPIB_list():
+class UserInterface(tkinter.Tk):
 
-    # Get GPIB list
-    GPIB_list = sorted(rm.list_resources())
+    def __init__(self):
+        super().__init__()
 
-    # Update list
-    input_power_supply['values'] = GPIB_list
-    input_gaussmeter['values'] = GPIB_list
-    input_amplifier['values'] = GPIB_list
+    # Scan device
+    def refresh_GPIB_list():
 
-    # Update default
-    if DEFAULT_GPIB_KEPCO in GPIB_list:
-        input_power_supply.current(GPIB_list.index(DEFAULT_GPIB_KEPCO))
+        # Get GPIB list
+        GPIB_list = sorted(rm.list_resources())
 
-    if DEFAULT_GPIB_LAKESHORE450 in GPIB_list:
-        input_gaussmeter.current(GPIB_list.index(DEFAULT_GPIB_LAKESHORE450))
+        # Update list
+        input_power_supply['values'] = GPIB_list
+        input_gaussmeter['values'] = GPIB_list
+        input_amplifier['values'] = GPIB_list
 
-def refresh_workfile_list():
+        # Update default
+        if DEFAULT_GPIB_KEPCO in GPIB_list:
+            input_power_supply.current(GPIB_list.index(DEFAULT_GPIB_KEPCO))
 
-    input_workfile['values'] = []
+        if DEFAULT_GPIB_LAKESHORE450 in GPIB_list:
+            input_gaussmeter.current(GPIB_list.index(DEFAULT_GPIB_LAKESHORE450))
+
+    def refresh_workfile_list():
+
+        input_workfile['values'] = []
 
 """ ------------ User Interface ------------ """
 

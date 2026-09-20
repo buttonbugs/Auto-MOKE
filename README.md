@@ -1,4 +1,4 @@
-# Magneto-Optic Kerr Effect (MOKE) System Automation
+# Automated Magneto-Optic Kerr Effect (MOKE) System
 
 ## Hardware
 

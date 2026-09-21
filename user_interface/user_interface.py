@@ -97,7 +97,7 @@ class UserInterface(tkinter.Tk):
         self.state('zoomed')                    # Maximize window
 
         # Configure row to stretch fully vertically
-        self.frame_left = tkinter.Frame(self, width=1000)
+        self.frame_left = tkinter.Frame(self, width=1100)
         self.frame_left.pack(side="left", fill="y", padx=(20, 10), pady=20)
         self.frame_left.pack_propagate(False)
 
@@ -162,7 +162,7 @@ class UserInterface(tkinter.Tk):
         self.input_workfile = ttk.Combobox(self.frame_file, values=[], state="readonly")      # Setting state="readonly" prevents the user from typing their own custom text
         self.input_workfile.grid(row=3, column=5, sticky="nsew", padx=5)
 
-        self.label_refresh = tkinter.Label(self.frame_file, text="GPIB & workfile list", anchor="w")
+        self.label_refresh = tkinter.Label(self.frame_file, text="Refresh GPIB & workfile list", anchor="w")
         self.label_refresh.grid(row=0, column=5, sticky="nsew", padx=5)
         self.input_refresh = tkinter.Button(self.frame_file, text="Refresh", command=self.refresh)
         self.input_refresh.grid(row=1, column=5, sticky="nsew", padx=5)

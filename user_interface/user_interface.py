@@ -19,8 +19,14 @@ import matplotlib.pyplot as plt       # Not Available for Python 3.14.3
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg, NavigationToolbar2Tk
 from matplotlib.figure import Figure
 
+# File Handling
+from pathlib import Path
+
 # Instruments
 from instrument_manager import DEFAULT_GPIB_KEPCO, DEFAULT_GPIB_LAKESHORE450, rm
+
+# Configuration
+import config
 
 # Enable Sript
 enable_script = False
@@ -36,8 +42,7 @@ class UserInterface(tkinter.Tk):
         super().__init__()
 
         self.setup_user_interface()
-        self.refresh_GPIB_list()
-        self.refresh_workfile_list()
+        self.refresh()
 
     def refresh(self):
 
@@ -63,7 +68,26 @@ class UserInterface(tkinter.Tk):
 
     def refresh_workfile_list(self):
 
-        self.input_workfile['values'] = []
+        # Empty the list
+        self.workfile_path_list = []
+        workfile_name_list = []
+
+        # Load list from computer
+        for workfile_dir in config.workfile_dir:
+            workfile_dir = Path(workfile_dir)
+            for csv_file_path in workfile_dir.glob("*.csv"):
+                self.workfile_path_list.append(csv_file_path)
+                workfile_name_list.append(csv_file_path.stem)
+
+        # Update list
+        self.input_workfile['values'] = workfile_name_list
+
+        # Set current value
+        if len(workfile_name_list) > 0:
+            if config.default_workfile_name in workfile_name_list:
+                self.input_workfile.current(workfile_name_list.index(config.default_workfile_name))
+            else:
+                self.input_workfile.current(0)
 
     def setup_user_interface(self):
 
@@ -73,7 +97,7 @@ class UserInterface(tkinter.Tk):
         self.state('zoomed')                    # Maximize window
 
         # Configure row to stretch fully vertically
-        self.frame_left = tkinter.Frame(self, width=1200)
+        self.frame_left = tkinter.Frame(self, width=1000)
         self.frame_left.pack(side="left", fill="y", padx=(20, 10), pady=20)
         self.frame_left.pack_propagate(False)
 

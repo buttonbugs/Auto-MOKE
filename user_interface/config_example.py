@@ -5,6 +5,8 @@ workfile_dir = [
     r"The absolute path of workfile dir 2"
 ]
 
+default_workfile_name = "csv_filename_without_file_extension"
+
 # Data file directories: a list of directories that store the data files (txt files)
 data_file_dir = [
     r"The absolute path of data file dir 1",

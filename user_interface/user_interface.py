@@ -23,7 +23,7 @@ from matplotlib.figure import Figure
 from pathlib import Path
 
 # Instruments
-from instrument_manager import DEFAULT_GPIB_KEPCO, DEFAULT_GPIB_LAKESHORE450, rm
+from instrument_manager import DEFAULT_GPIB_KEPCO, DEFAULT_GPIB_LAKESHORE450, DEFAULT_GPIB_SR830, rm
 
 # Configuration
 import config
@@ -57,7 +57,7 @@ class UserInterface(tkinter.Tk):
         # Update list
         self.input_power_supply['values'] = GPIB_list
         self.input_gaussmeter['values'] = GPIB_list
-        self.input_amplifier['values'] = GPIB_list
+        self.input_lockin_amp['values'] = GPIB_list
 
         # Update default
         if DEFAULT_GPIB_KEPCO in GPIB_list:
@@ -65,6 +65,9 @@ class UserInterface(tkinter.Tk):
 
         if DEFAULT_GPIB_LAKESHORE450 in GPIB_list:
             self.input_gaussmeter.current(GPIB_list.index(DEFAULT_GPIB_LAKESHORE450))
+
+        if DEFAULT_GPIB_SR830 in GPIB_list:
+            self.input_lockin_amp.current(GPIB_list.index(DEFAULT_GPIB_SR830))
 
     def refresh_workfile_list(self):
 
@@ -130,7 +133,13 @@ class UserInterface(tkinter.Tk):
         self.label_data_file_name.grid(row=0, column=0, sticky="nsew", padx=5)
         self.input_data_file_name = tkinter.Entry(self.frame_file)
         self.input_data_file_name.grid(row=1, column=0, columnspan=3, sticky="nsew", padx=5, pady=(0,10))
-        self.input_data_file_name.insert(0, "A687A_Mo_CFB(1.58)_3_10m300C_r1_w2_s.5_1")
+        self.input_data_file_name.insert(0, "A686K_Mo_CFB(1.46)_5_10m300C_r1_w2_step.01")
+
+        self.label_tester = tkinter.Label(self.frame_file, text="Tester", anchor="w")
+        self.label_tester.grid(row=0, column=3, sticky="nsew", padx=5)
+        self.input_tester = tkinter.Entry(self.frame_file)
+        self.input_tester.grid(row=1, column=3, sticky="nsew", padx=5, pady=(0,10))
+        self.input_tester.insert(0, "Mile")
 
         self.label_power_supply = tkinter.Label(self.frame_file, text="Power supply (6)", anchor="w")
         self.label_power_supply.grid(row=2, column=0, sticky="nsew", padx=5)
@@ -142,10 +151,10 @@ class UserInterface(tkinter.Tk):
         self.input_gaussmeter = ttk.Combobox(self.frame_file, values=[], state="readonly")      # Setting state="readonly" prevents the user from typing their own custom text
         self.input_gaussmeter.grid(row=3, column=1, sticky="nsew", padx=5)
 
-        self.label_amplifier = tkinter.Label(self.frame_file, text="Lock in amp (9)", anchor="w")
-        self.label_amplifier.grid(row=2, column=2, sticky="nsew", padx=5)
-        self.input_amplifier = ttk.Combobox(self.frame_file, values=[], state="readonly")      # Setting state="readonly" prevents the user from typing their own custom text
-        self.input_amplifier.grid(row=3, column=2, sticky="nsew", padx=5)
+        self.label_lockin_amp = tkinter.Label(self.frame_file, text="Lock in amp (9)", anchor="w")
+        self.label_lockin_amp.grid(row=2, column=2, sticky="nsew", padx=5)
+        self.input_lockin_amp = ttk.Combobox(self.frame_file, values=[], state="readonly")      # Setting state="readonly" prevents the user from typing their own custom text
+        self.input_lockin_amp.grid(row=3, column=2, sticky="nsew", padx=5)
 
         self.label_wait_time = tkinter.Label(self.frame_file, text="Wait time (ms)", anchor="w")
         self.label_wait_time.grid(row=2, column=3, sticky="nsew", padx=5)

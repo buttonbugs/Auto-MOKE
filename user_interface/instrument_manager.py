@@ -8,6 +8,7 @@ DEFAULT_GPIB_KEITHLEY2400       = 'GPIB0::24::INSTR'
 DEFAULT_GPIB_KEPCO              = 'GPIB0::6::INSTR'
 DEFAULT_GPIB_LAKESHORE450       = 'GPIB0::8::INSTR'
 DEFAULT_GPIB_PICOSECOND10070A   = 'GPIB0::3::INSTR'
+DEFAULT_GPIB_SR830              = 'GPIB0::9::INSTR'
 
 # create a more user-friendly expression
 ON = True
@@ -422,25 +423,70 @@ class LakeShore450:
     def cleanup(self):
         self.instr.close()      # Close the session (Disconnect the instrument)
 
+class SR830:
+    """
+    # Stanford Research Systems SR830 Dual-Phase DSP Lock-In Amplifier
+
+    Please refer to Page 88 in [SR830 User's Manual](https://www.thinksrs.com/downloads/pdfs/manuals/SR830m.pdf)
+
+    Args:
+        GPIB (str): The GPIB of the instrument (e.g., `GPIB0::9::INSTR`).
+        timeout (float): Communication timeout.
+
+    Returns:
+        SR830: The Instrument
+    """
+
+    def __init__(self, GPIB = DEFAULT_GPIB_SR830, timeout = DEFAULT_TIME_OUT):
+        self.instr = rm.open_resource(GPIB)
+        self.instr.timeout = timeout
+        self.instr.clear()                          # Clear the input and output buffer of the device
+        atexit.register(self.cleanup)
+
+    def read(self, measurement: int = 1, raise_error: bool = False):
+        """
+        Read data from the instrument.
+
+        Args:
+            measurement (int): The parameter to be measured.
+                Parameters:
+                - `1`: Queries the X (in-phase) component
+                - `2`: Queries the Y (out-of-phase) component
+                - `3`: Queries the R (magnitude/amplitude) component
+                - `4`: Queries the θ (phase) component
+
+            raise_error (bool): Whether to raise the error if an error occurs.
+
+        Returns:
+            tuple[float, str]: The result.
+        """
+        if raise_error:
+            result = self.instr.query(f'OUTP? {measurement}')
+            return float(result), result
+
+        # (else)
+        try:
+            result = self.instr.query(f'OUTP? {measurement}')
+            return float(result), result
+        except:
+            print("read() Error")
+            return 0.0, ''
+        
+    def cleanup(self):
+        self.instr.close()      # Close the session (Disconnect the instrument)
+
 if __name__ == "__main__":
 
-    mykepco = KepcoPowerSupply()
-    mygaussmeter = LakeShore450()
+    # mykepco = KepcoPowerSupply()
+    # mygaussmeter = LakeShore450()
+    my_lockin_amp = SR830()
 
-    time.sleep(1)
-    print(mykepco.read())
-    print(mygaussmeter.read())
-    mykepco.write(5)
-    mykepco.output(ON)
-    print(mykepco.read())
-    print(mygaussmeter.read())
-    time.sleep(1)
-    print(mykepco.read())
-    print(mygaussmeter.read())
-    time.sleep(1)
-    mykepco.write(0)
-    print(mykepco.read())
-    print(mygaussmeter.read())
-    time.sleep(2)
-    print(mykepco.read())
-    print(mygaussmeter.read())
+    # time.sleep(1)
+    # mykepco.write(5)
+    # mykepco.output(ON)
+    # time.sleep(1)
+    # time.sleep(1)
+    # mykepco.write(0)
+    # time.sleep(2)
+
+    print(my_lockin_amp.read())

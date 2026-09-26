@@ -176,7 +176,7 @@ class UserInterface(tkinter.Tk):
         self.input_refresh = tkinter.Button(self.frame_file, text="Refresh", command=self.refresh)
         self.input_refresh.grid(row=1, column=5, sticky="nsew", padx=5)
 
-        self.canvas_main_fig, self.canvas_main_ax = plt.subplots(figsize=(6, 4), dpi=50, layout="constrained")
+        self.canvas_main_fig, self.canvas_main_ax = plt.subplots(figsize=(6, 4), dpi=100, layout="constrained")
         self.canvas_main = FigureCanvasTkAgg(self.canvas_main_fig, master=self.frame_left)
         self.canvas_main_update([], [])
         self.canvas_main_toolbar = NavigationToolbar2Tk(self.canvas_main, self.frame_left)

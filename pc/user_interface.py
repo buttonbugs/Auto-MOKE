@@ -52,6 +52,10 @@ class UserInterface(tkinter.Tk):
     def __init__(self):
         super().__init__()
 
+        self.vertices = np.array([[1,1], [-1,1], [-1,-1], [1,-1]])
+        self.data_points = np.array([[0,0]])
+        self.current_position = np.array([0,0])
+
         self.setup_user_interface()
         self.refresh()
 
@@ -388,7 +392,7 @@ class UserInterface(tkinter.Tk):
 
     # Update labels
 
-    def update_coordinate(self, x: int, y: int):
+    def update_label_coordinate(self, x: int, y: int):
 
         self.label_motion_coordinate.config(text=f"x: {x}\ny: {y}")
 
@@ -425,28 +429,20 @@ class UserInterface(tkinter.Tk):
         self.canvas_amp_y_ax.minorticks_on()
         self.canvas_amp_y_ax.grid(which='minor', linestyle=':', linewidth=0.5, color='lightgray')
 
-    def update_canvas_position(
-            self,
-            vertices: list[tuple[int, int]] = [(0, 0), (-0, 0), (-0, -0), (0, -0)],
-            probing_points: list[tuple[int, int]] = [(0,0)],
-            current_position: tuple[int, int] = (0,0)
-        ):
-
-        vertices = np.array(vertices)
-        probing_points = np.array(probing_points)
+    def update_canvas_position(self):
 
         self.canvas_position_ax.clear()
-        self.canvas_position_ax.fill(vertices[:, 0], vertices[:, 1], facecolor='none', edgecolor='black', linewidth=1, label="Wafer")
-        self.canvas_position_ax.plot(probing_points[:, 0], probing_points[:, 1], color='blue', marker="o", linewidth=1, label="Path")
-        self.canvas_position_ax.axhline(y=current_position[1], color='lightgray', linewidth=1, label="Current Position")
-        self.canvas_position_ax.axvline(x=current_position[0], color='lightgray', linewidth=1)
+        self.canvas_position_ax.fill(self.vertices[:, 0], self.vertices[:, 1], facecolor='none', edgecolor='black', linewidth=1, label="Wafer")
+        self.canvas_position_ax.plot(self.data_points[:, 0], self.data_points[:, 1], color='blue', marker="o", linewidth=1, label="Path")
+        self.canvas_position_ax.axhline(y=self.current_position[1], color='lightgray', linewidth=1, label="Current Position")
+        self.canvas_position_ax.axvline(x=self.current_position[0], color='lightgray', linewidth=1)
         self.canvas_position_ax.set_xlabel("x")
         self.canvas_position_ax.set_ylabel("y")
         self.canvas_position_ax.invert_xaxis()
         self.canvas_position_ax.legend(ncols=3, loc="lower center", bbox_to_anchor=(0.5, 1.02), frameon=False)
         self.canvas_position_ax.set_aspect('equal')     # Set x:y = 1:1
 
-        pass
+        self.canvas_position.draw()
 
     def update_canvas_row(
         self,

@@ -157,12 +157,14 @@ class UserInterface(tkinter.Tk):
 
         self.label_wait_time = tkinter.Label(self.frame_file, text="Wait time (ms)", anchor="w")
         self.label_wait_time.grid(row=2, column=3, sticky="nsew", padx=5)
-        self.input_wait_time = tkinter.Spinbox(self.frame_file, from_=0, to=9900, increment=100, textvariable=tkinter.IntVar(value=2000))
+        self.value_wait_time = tkinter.IntVar(value=2000)
+        self.input_wait_time = tkinter.Spinbox(self.frame_file, from_=0, to=9900, increment=100, textvariable=self.value_wait_time)
         self.input_wait_time.grid(row=3, column=3, sticky="nsew", padx=5)
 
         self.label_average_num = tkinter.Label(self.frame_file, text="# of averaging", anchor="w")
         self.label_average_num.grid(row=2, column=4, sticky="nsew", padx=5)
-        self.input_average_num = tkinter.Spinbox(self.frame_file, from_=1, to=1000, increment=1, textvariable=tkinter.IntVar(value=1))
+        self.value_average_num = tkinter.IntVar(value=1)
+        self.input_average_num = tkinter.Spinbox(self.frame_file, from_=1, to=1000, increment=1, textvariable=self.value_average_num)
         self.input_average_num.grid(row=3, column=4, sticky="nsew", padx=5)
 
         self.label_workfile = tkinter.Label(self.frame_file, text="Workfile", anchor="w")
@@ -214,11 +216,91 @@ class UserInterface(tkinter.Tk):
         self.button_motion_control_right.grid(row=1, column=2, sticky="nsew")
 
         # Iteration Config
-        self.frame_motion_config = tkinter.LabelFrame(self.frame_motion, text="Iteration Config")
-        self.frame_motion_config.pack(side="right", fill="both", expand=True)
+        self.frame_iteration_config = tkinter.LabelFrame(self.frame_motion, text="Iteration Configuration")
+        self.frame_iteration_config.pack(side="right", fill="both", expand=True)
 
-        self.label_random = tkinter.Label(self.frame_motion_config, text="Something " * 5, justify="left", anchor="w")
-        self.label_random.pack()
+        for i in range(13):
+            self.frame_iteration_config.rowconfigure(i, weight=1)
+
+        self.frame_iteration_config.columnconfigure(0, weight=1)
+        self.frame_iteration_config.columnconfigure(1, weight=2)
+        self.frame_iteration_config.columnconfigure(2, weight=3)
+        self.frame_iteration_config.columnconfigure(3, weight=1)
+        self.frame_iteration_config.columnconfigure(4, weight=2)
+        self.frame_iteration_config.columnconfigure(5, weight=3)
+
+        self.label_wafer_edge_title = tkinter.Label(self.frame_iteration_config, text="Wafer Corner Positions", justify="left", anchor="w")
+        self.label_wafer_edge_title.grid(row=0, column=0, columnspan=6, sticky="nsew")
+
+        self.name_wafer_edge = {}
+        self.label_wafer_edge = {}
+        self.label_wafer_edge_x = {}
+        self.label_wafer_edge_y = {}
+        self.input_wafer_edge_x = {}
+        self.input_wafer_edge_y = {}
+        self.value_wafer_edge_x = {}
+        self.value_wafer_edge_y = {}
+        self.button_wafer_edge = {}
+
+        for i, vertical_name in enumerate(["Top", "Bottom"]):
+            for j, horizona_name in enumerate(["Left", "Right"]):
+
+                self.name_wafer_edge[(i, j)] = (vertical_name, horizona_name)
+
+                self.label_wafer_edge[(i, j)] = tkinter.Label(self.frame_iteration_config, text=f"{vertical_name} {horizona_name}", justify="left", anchor="w")
+                self.label_wafer_edge[(i, j)].grid(row=3*i+1, column=3*j, columnspan=3, sticky="nsew")
+
+                self.label_wafer_edge_x[(i, j)] = tkinter.Label(self.frame_iteration_config, text="x", justify="left", anchor="w")
+                self.label_wafer_edge_x[(i, j)].grid(row=3*i+2, column=3*j, sticky="ew")
+                self.value_wafer_edge_x[(i, j)] = tkinter.IntVar(value=0)
+                self.input_wafer_edge_x[(i, j)] = tkinter.Spinbox(self.frame_iteration_config, from_=-9999, to=9999, increment=1, textvariable=self.value_wafer_edge_x[(i, j)])
+                self.input_wafer_edge_x[(i, j)].grid(row=3*i+2, column=3*j+1, columnspan=2, sticky="ew")
+
+                self.label_wafer_edge_y[(i, j)] = tkinter.Label(self.frame_iteration_config, text="y", justify="left", anchor="w")
+                self.label_wafer_edge_y[(i, j)].grid(row=3*i+3, column=3*j, sticky="ew")
+                self.value_wafer_edge_y[(i, j)] = tkinter.IntVar(value=0)
+                self.input_wafer_edge_y[(i, j)] = tkinter.Spinbox(self.frame_iteration_config, from_=-9999, to=9999, increment=1, textvariable=self.value_wafer_edge_y[(i, j)])
+                self.input_wafer_edge_y[(i, j)].grid(row=3*i+3, column=3*j+1, columnspan=2, sticky="ew")
+
+                self.button_wafer_edge[(i, j)] = tkinter.Button(self.frame_iteration_config, text="Set to current")
+                self.button_wafer_edge[(i, j)].grid(row=3*i+1, column=3*j+2, sticky="e")
+
+        self.label_points_per_row = tkinter.Label(self.frame_iteration_config, text="Data Points per Row", anchor="w")
+        self.label_points_per_row.grid(row=7, column=0, columnspan=3, sticky="w")
+        self.value_points_per_row = tkinter.IntVar(value=10)
+        self.input_points_per_row = tkinter.Spinbox(self.frame_iteration_config, from_=0, to=500, increment=1, textvariable=self.value_points_per_row)
+        self.input_points_per_row.grid(row=7, column=3, columnspan=3, sticky="ew")
+
+        self.label_points_per_column = tkinter.Label(self.frame_iteration_config, text="Data Points per Column", anchor="w")
+        self.label_points_per_column.grid(row=8, column=0, columnspan=3, sticky="w")
+        self.value_points_per_column = tkinter.IntVar(value=1)
+        self.input_points_per_column = tkinter.Spinbox(self.frame_iteration_config, from_=0, to=500, increment=1, textvariable=self.value_points_per_column)
+        self.input_points_per_column.grid(row=8, column=3, columnspan=3, sticky="ew")
+
+        self.label_start_edge = tkinter.Label(self.frame_iteration_config, text="Starting Position", justify="left", anchor="w")
+        self.label_start_edge.grid(row=9, column=0, columnspan=3, sticky="w")
+        self.input_start_edge_options = [f"{vertical_name} {horizona_name}" for vertical_name, horizona_name in self.name_wafer_edge.values()]
+        self.input_start_edge = ttk.Combobox(self.frame_iteration_config, values=self.input_start_edge_options, state="readonly")      # Setting state="readonly" prevents the user from typing their own custom text
+        self.input_start_edge.grid(row=9, column=3, columnspan=3, sticky="ew")
+        self.input_start_edge.current(0)
+
+        self.label_motion_direction = tkinter.Label(self.frame_iteration_config, text="Sweeping Dirction", justify="left", anchor="w")
+        self.label_motion_direction.grid(row=10, column=0, columnspan=3, sticky="w")
+        self.input_motion_direction_options = ["Horizonal", "Vertical"]
+        self.input_motion_direction = ttk.Combobox(self.frame_iteration_config, values=self.input_motion_direction_options, state="readonly")      # Setting state="readonly" prevents the user from typing their own custom text
+        self.input_motion_direction.grid(row=10, column=3, columnspan=3, sticky="ew")
+        self.input_motion_direction.current(0)
+
+        self.label_start_point = tkinter.Label(self.frame_iteration_config, text="Starting Data Point", justify="left", anchor="w")
+        self.label_start_point.grid(row=11, column=0, columnspan=3, sticky="w")
+        self.input_start_point = ttk.Combobox(self.frame_iteration_config, values=[], state="readonly")      # Setting state="readonly" prevents the user from typing their own custom text
+        self.input_start_point.grid(row=11, column=3, columnspan=3, sticky="ew")
+
+        self.label_whether_to_pause = tkinter.Label(self.frame_iteration_config, text="Stop After Each Data Point", justify="left", anchor="w")
+        self.label_whether_to_pause.grid(row=12, column=0, columnspan=3, sticky="w")
+        self.value_whether_to_pause = tkinter.BooleanVar(value=False)
+        self.checkbox_whether_to_pause = tkinter.Checkbutton(self.frame_iteration_config, variable=self.value_whether_to_pause)
+        self.checkbox_whether_to_pause.grid(row=12, column=3, columnspan=3, sticky="w")
 
         # Start / Stop Frame
         self.frame_stop = tkinter.Frame(self.frame_right, width=300)
@@ -330,7 +412,7 @@ class UserInterface(tkinter.Tk):
 
     def update_canvas_position(
             self,
-            vertices: list[tuple[int, int]] = [(200, 40), (-200, 40), (-200, -40), (200, -40)],
+            vertices: list[tuple[int, int]] = [(0, 0), (-0, 0), (-0, -0), (0, -0)],
             probing_points: list[tuple[int, int]] = [(0,0)],
             current_position: tuple[int, int] = (0,0)
         ):
@@ -355,12 +437,14 @@ class UserInterface(tkinter.Tk):
         self,
         x_values: np.ndarray | list[float] = [],
         y_values: np.ndarray | list[float] = [],
+        switching_fields: np.ndarray | list[float] = [],
+        exchange_bias: np.ndarray | list[float] = [],
         color_map: bool = True,
         output_file_path: Path | str | None = None
     ):
 
         self.canvas_switching_ax.clear()
-        self.canvas_switching_ax.plot(x_values, y_values, color="black", marker='s', markerfacecolor='none', linewidth=1)
+        self.canvas_switching_ax.plot(x_values, switching_fields, color="black", marker='s', markerfacecolor='none', linewidth=1)
         self.canvas_switching_ax.set_xlabel("Postition")
         self.canvas_switching_ax.set_ylabel("Switching Field")
         self.canvas_switching_ax.grid()
@@ -372,7 +456,7 @@ class UserInterface(tkinter.Tk):
 
         
         self.canvas_exchange_ax.clear()
-        self.canvas_exchange_ax.plot(x_values, y_values, color="black", marker='s', markerfacecolor='none', linewidth=1)
+        self.canvas_exchange_ax.plot(x_values, exchange_bias, color="black", marker='s', markerfacecolor='none', linewidth=1)
         self.canvas_exchange_ax.set_xlabel("Postition")
         self.canvas_exchange_ax.set_ylabel("Exchange Bias")
         self.canvas_exchange_ax.grid()

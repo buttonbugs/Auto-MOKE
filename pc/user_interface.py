@@ -35,6 +35,9 @@ enable_script = False
 regular_font = ("",16)
 regular_width = 16
 regular_pady = (10,0)
+intial_wafer_x = 400
+intial_wafer_y = 100
+vertex_indics = [(0, 0), (0, 1), (1, 1), (1, 0)]
 
 class UserInterface(tkinter.Tk):
 
@@ -52,7 +55,12 @@ class UserInterface(tkinter.Tk):
     def __init__(self):
         super().__init__()
 
-        self.vertices = np.array([[1,1], [-1,1], [-1,-1], [1,-1]])
+        self.vertices = np.array([
+            [intial_wafer_x,    intial_wafer_y],
+            [-intial_wafer_x,   intial_wafer_y],
+            [-intial_wafer_x,   -intial_wafer_y],
+            [intial_wafer_x,    -intial_wafer_y]
+        ])
         self.data_points = np.array([[0,0]])
         self.current_position = np.array([0,0])
 
@@ -267,13 +275,13 @@ class UserInterface(tkinter.Tk):
 
                 self.label_wafer_edge_x[(i, j)] = tkinter.Label(self.frame_iteration_config, text="x", justify="left", anchor="w")
                 self.label_wafer_edge_x[(i, j)].grid(row=3*i+2, column=3*j, sticky="ew")
-                self.value_wafer_edge_x[(i, j)] = tkinter.IntVar(value=0)
+                self.value_wafer_edge_x[(i, j)] = tkinter.IntVar(value=self.vertices[vertex_indics.index((i, j))][0])
                 self.input_wafer_edge_x[(i, j)] = tkinter.Spinbox(self.frame_iteration_config, from_=-9999, to=9999, increment=1, textvariable=self.value_wafer_edge_x[(i, j)])
                 self.input_wafer_edge_x[(i, j)].grid(row=3*i+2, column=3*j+1, columnspan=2, sticky="ew")
 
                 self.label_wafer_edge_y[(i, j)] = tkinter.Label(self.frame_iteration_config, text="y", justify="left", anchor="w")
                 self.label_wafer_edge_y[(i, j)].grid(row=3*i+3, column=3*j, sticky="ew")
-                self.value_wafer_edge_y[(i, j)] = tkinter.IntVar(value=0)
+                self.value_wafer_edge_y[(i, j)] = tkinter.IntVar(value=self.vertices[vertex_indics.index((i, j))][1])
                 self.input_wafer_edge_y[(i, j)] = tkinter.Spinbox(self.frame_iteration_config, from_=-9999, to=9999, increment=1, textvariable=self.value_wafer_edge_y[(i, j)])
                 self.input_wafer_edge_y[(i, j)].grid(row=3*i+3, column=3*j+1, columnspan=2, sticky="ew")
 

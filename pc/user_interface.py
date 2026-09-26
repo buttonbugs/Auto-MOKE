@@ -38,6 +38,17 @@ regular_pady = (10,0)
 
 class UserInterface(tkinter.Tk):
 
+    """
+    # User Interface
+
+    Usage:
+
+        root = UserInterface()
+        root.mainloop()
+
+
+    """
+
     def __init__(self):
         super().__init__()
 
@@ -363,7 +374,7 @@ class UserInterface(tkinter.Tk):
         self.canvas_amp_y_wedget.pack(side="top", fill="both", expand=True)
 
         self.update_canvas_position()
-        self.update_canvas_row([1,2,3], [2,4,6])
+        self.update_canvas_row()
         self.update_canvas_amp_y()
 
     """

@@ -44,6 +44,11 @@ class UserInterface(tkinter.Tk):
         self.setup_user_interface()
         self.refresh()
 
+    """
+    ------------ Manually Triggered Functions ------------
+    These functions are triggered by the user and are not placeholders.
+    """
+
     def refresh(self):
 
         self.refresh_GPIB_list()
@@ -105,7 +110,7 @@ class UserInterface(tkinter.Tk):
         self.frame_left.pack_propagate(False)
 
         self.frame_right = tkinter.Frame(self)
-        self.frame_right.pack(side="left", fill="both", padx=(10, 20), pady=20)
+        self.frame_right.pack(side="left", fill="both", padx=(10, 20), pady=20, expand=True)
 
         # ------------ Left Frame ------------
 
@@ -172,7 +177,7 @@ class UserInterface(tkinter.Tk):
 
         self.canvas_main_fig, self.canvas_main_ax = plt.subplots(figsize=(6, 4), dpi=100, layout="constrained")
         self.canvas_main = FigureCanvasTkAgg(self.canvas_main_fig, master=self.frame_left)
-        self.canvas_main_update([], [])
+        self.update_canvas_main([], [])
         self.canvas_main_toolbar = NavigationToolbar2Tk(self.canvas_main, self.frame_left)
         self.canvas_main_toolbar.update()
         self.canvas_main_wedget = self.canvas_main.get_tk_widget()
@@ -180,10 +185,53 @@ class UserInterface(tkinter.Tk):
 
         # ------------ Right Frame ------------
 
-        self.label_random = tkinter.Label(self.frame_right, text="Something", justify="left", anchor="w")
+        # Motion Frame
+        self.frame_motion = tkinter.Frame(self.frame_right)
+        self.frame_motion.pack(side="top", fill="x")
+
+        control_panel_size = 400
+        self.frame_motion_control = tkinter.LabelFrame(self.frame_motion, text="Motor Control", width=control_panel_size, height=control_panel_size)
+        self.frame_motion_control.grid_propagate(False)
+        self.frame_motion_control.pack(side="right", fill="both", expand=False)
+
+        for i in range(3):
+            self.frame_motion_control.rowconfigure(i, weight=1)
+            self.frame_motion_control.columnconfigure(i, weight=1)
+
+        self.frame_motion_config = tkinter.Frame(self.frame_motion)
+        self.frame_motion_config.pack(side="right", fill="both", expand=True)
+
+        # Motion Control
+        arrow_button_font = ('TkDefaultFont', 24)
+        self.label_motion_coordinate = tkinter.Label(self.frame_motion_control, text="x: 0\ny: 0")
+        self.button_motion_control_up = tkinter.Button(self.frame_motion_control, text="y-", font=arrow_button_font, command=lambda: self.move(y=-100, relative=True))
+        self.button_motion_control_down = tkinter.Button(self.frame_motion_control, text="y+", font=arrow_button_font, command=lambda: self.move(y=100, relative=True))
+        self.button_motion_control_left = tkinter.Button(self.frame_motion_control, text="x+", font=arrow_button_font, command=lambda: self.move(x=100, relative=True))
+        self.button_motion_control_right = tkinter.Button(self.frame_motion_control, text="x-", font=arrow_button_font, command=lambda: self.move(x=-100, relative=True))
+
+        self.label_motion_coordinate.grid(row=1, column=1, sticky="nsew")
+        self.button_motion_control_up.grid(row=0, column=1, sticky="nsew")
+        self.button_motion_control_down.grid(row=2, column=1, sticky="nsew")
+        self.button_motion_control_left.grid(row=1, column=0, sticky="nsew")
+        self.button_motion_control_right.grid(row=1, column=2, sticky="nsew")
+
+        self.label_random = tkinter.Label(self.frame_motion_config, text="Something " * 5, justify="left", anchor="w")
         self.label_random.pack()
 
-    def canvas_main_update(self, x_values: np.ndarray | list[float], y_values: np.ndarray | list[float], output_file_path: Path | str | None = None):
+    """
+    ------------ Automatically Triggered Functions ------------
+    These functions are triggered automatically by the events (not by the user) and are not placeholders.
+    """
+
+    # Update labels
+
+    def update_coordinate(self, x: int, y: int):
+
+        self.label_motion_coordinate.config(text=f"x: {x}\ny: {y}")
+
+    # Update canvas
+
+    def update_canvas_main(self, x_values: np.ndarray | list[float], y_values: np.ndarray | list[float], output_file_path: Path | str | None = None):
 
         self.canvas_main_ax.clear()
         self.canvas_main_ax.plot(x_values, y_values, color="black", marker='s', markerfacecolor='none', linewidth=1)
@@ -206,6 +254,9 @@ class UserInterface(tkinter.Tk):
 
     def stop(self):
         print("The stop button is clicked.")
+
+    def move(self, *args, **kwargs):
+        print("The move button is clicked:", args, kwargs)
 
 if __name__ == "__main__":
 

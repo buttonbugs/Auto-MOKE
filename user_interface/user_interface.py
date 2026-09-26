@@ -202,6 +202,17 @@ class UserInterface(tkinter.Tk):
         if output_file_path:
             self.canvas_main_fig.savefig(output_file_path, dpi=300, transparent=False, bbox_inches='tight')
 
+    """
+    ------------ Function Placeholders ------------
+    These functions are placeholders and will be replaced by external functions.
+    """
+
+    def start(self):
+        print("The start button is clicked.")
+
+    def stop(self):
+        print("The stop button is clicked.")
+
 if __name__ == "__main__":
 
     root = UserInterface()

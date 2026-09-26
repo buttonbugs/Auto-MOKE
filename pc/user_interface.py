@@ -62,8 +62,10 @@ class UserInterface(tkinter.Tk):
             [-intial_wafer_x,   -intial_wafer_y],
             [intial_wafer_x,    -intial_wafer_y]
         ])
-        self.data_points = np.array([[0,0]])
+        self.data_points = np.array([[0,0]], dtype=int)
         self.current_position = np.array([0,0])
+        self.points_per_row = 10
+        self.points_per_column = 1
 
         self.setup_user_interface()
         self.refresh()
@@ -83,7 +85,42 @@ class UserInterface(tkinter.Tk):
                 int(self.value_wafer_edge_x[vertex_indics[vertex_index]].get()),
                 int(self.value_wafer_edge_y[vertex_indics[vertex_index]].get())
             ]
-            self.update_canvas_position()
+            self.calculate_data_points()
+
+    def calculate_data_points(self):
+
+        if hasattr(self, "value_points_per_row") and hasattr(self, "value_points_per_column"):
+            self.points_per_row = int(self.value_points_per_row.get())
+            self.points_per_column = int(self.value_points_per_column.get())
+
+            data_points_2D = np.zeros((self.points_per_column, self.points_per_row, 2), dtype=int)
+
+            top_left = self.vertices[vertex_indics.index((0, 0))]
+            top_right = self.vertices[vertex_indics.index((0, 1))]
+            bottom_left = self.vertices[vertex_indics.index((1, 0))]
+            bottom_right = self.vertices[vertex_indics.index((1, 1))]
+
+            if self.points_per_column > 1:
+
+                left_points = np.linspace(top_left, bottom_left, self.points_per_column)
+                right_points = np.linspace(top_right, bottom_right, self.points_per_column)
+
+            else:
+
+                left_points = np.array([(top_left + bottom_left) / 2])
+                right_points = np.array([(top_right + bottom_right) / 2])
+
+            for row in range(self.points_per_column):
+
+                if self.points_per_row > 1:
+                    data_points_2D[row] = np.linspace(left_points[row], right_points[row], self.points_per_row)
+
+                else:
+                    data_points_2D[row] = np.array([(left_points[row] + right_points[row]) / 2])
+
+            self.data_points = data_points_2D.reshape(-1, data_points_2D.shape[2])
+
+        self.update_canvas_position()
 
     def refresh(self):
 

@@ -176,10 +176,28 @@ class UserInterface(tkinter.Tk):
         self.input_refresh = tkinter.Button(self.frame_file, text="Refresh", command=self.refresh)
         self.input_refresh.grid(row=1, column=5, sticky="nsew", padx=5)
 
+        self.canvas_main_fig, self.canvas_main_ax = plt.subplots(figsize=(6, 4), dpi=50, layout="constrained")
+        self.canvas_main = FigureCanvasTkAgg(self.canvas_main_fig, master=self.frame_left)
+        self.canvas_main_update([], [])
+        self.canvas_main_toolbar = NavigationToolbar2Tk(self.canvas_main, self.frame_left)
+        self.canvas_main_toolbar.update()
+        self.canvas_main_wedget = self.canvas_main.get_tk_widget()
+        self.canvas_main_wedget.pack(side="top", fill="both", expand=True)
+
         # ------------ Right Frame ------------
 
         self.label_random = tkinter.Label(self.frame_right, text="Something", justify="left", anchor="w")
         self.label_random.pack()
+
+    def canvas_main_update(self, x_values: np.ndarray | list[float], y_values: np.ndarray | list[float]):
+
+        self.canvas_main_ax.clear()
+        self.canvas_main_ax.plot(x_values, y_values, color="black", marker='s', markerfacecolor='none', linewidth=1)
+        self.canvas_main_ax.set_xlabel("Field (kG)")
+        self.canvas_main_ax.set_ylabel("X")
+        self.canvas_main_ax.grid()
+        self.canvas_main_ax.minorticks_on()
+        self.canvas_main_ax.grid(which='minor', linestyle=':', linewidth=0.5, color='lightgray')
 
 if __name__ == "__main__":
 

@@ -17,6 +17,7 @@ class AutoMOKE(UserInterface):
 
     def command_callback(self, current_x: int, current_y: int):
         print("command_callback():", current_x, current_y)
+        self.update_coordinate(current_x, current_y)
 
     def start(self):
         print("The start button is clicked.")

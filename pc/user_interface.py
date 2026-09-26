@@ -188,7 +188,8 @@ class UserInterface(tkinter.Tk):
         self.input_refresh = tkinter.Button(self.frame_file, text="Refresh", command=self.refresh)
         self.input_refresh.grid(row=1, column=5, sticky="nsew", padx=5)
 
-        self.canvas_main_fig, self.canvas_main_ax = plt.subplots(figsize=(6, 4), dpi=self.winfo_fpixels('1i'), layout="constrained")     # layout="constrained" removes the margin
+        self.canvas_main_fig = Figure(figsize=(6, 4), layout="constrained")     # layout="constrained" removes the margin
+        self.canvas_main_ax = self.canvas_main_fig.add_subplot(111)
         self.canvas_main = FigureCanvasTkAgg(self.canvas_main_fig, master=self.frame_left)
         self.update_canvas_main([], [])
         self.canvas_main_toolbar = NavigationToolbar2Tk(self.canvas_main, self.frame_left)
@@ -213,7 +214,7 @@ class UserInterface(tkinter.Tk):
             self.frame_motion_control.columnconfigure(i, weight=1)
 
         arrow_button_font = ('TkDefaultFont', 24)
-        self.label_motion_coordinate = tkinter.Label(self.frame_motion_control, text="x: 0\ny: 0")
+        self.label_motion_coordinate = tkinter.Label(self.frame_motion_control, text="x: 0\ny: 0", font=('TkDefaultFont', 16))
         self.button_motion_control_up = tkinter.Button(self.frame_motion_control, text="y-", font=arrow_button_font, command=lambda: self.move(y=-100, relative=True))
         self.button_motion_control_down = tkinter.Button(self.frame_motion_control, text="y+", font=arrow_button_font, command=lambda: self.move(y=100, relative=True))
         self.button_motion_control_left = tkinter.Button(self.frame_motion_control, text="x+", font=arrow_button_font, command=lambda: self.move(x=100, relative=True))
@@ -338,7 +339,8 @@ class UserInterface(tkinter.Tk):
 
         self.frame_canvas_position = tkinter.Frame(self.notebook_row_graph)
         self.notebook_row_graph.add(self.frame_canvas_position, text="Switching Field", compound="center")
-        self.canvas_position_fig, self.canvas_position_ax = plt.subplots(figsize=(6, 4), dpi=self.winfo_fpixels('1i'), layout="constrained")   # layout="constrained" removes the margin
+        self.canvas_position_fig = Figure(figsize=(6, 4), layout="constrained")     # layout="constrained" removes the margin
+        self.canvas_position_ax = self.canvas_position_fig.add_subplot(111)
         self.canvas_position = FigureCanvasTkAgg(self.canvas_position_fig, master=self.frame_canvas_position)
         self.canvas_position_toolbar = NavigationToolbar2Tk(self.canvas_position, self.frame_canvas_position)
         self.canvas_position_toolbar.update()
@@ -347,7 +349,8 @@ class UserInterface(tkinter.Tk):
 
         self.frame_canvas_switching = tkinter.Frame(self.notebook_row_graph)
         self.notebook_row_graph.add(self.frame_canvas_switching, text="Switching Field", compound="center")
-        self.canvas_switching_fig, self.canvas_switching_ax = plt.subplots(figsize=(6, 4), dpi=self.winfo_fpixels('1i'), layout="constrained")   # layout="constrained" removes the margin
+        self.canvas_switching_fig = Figure(figsize=(6, 4), layout="constrained")     # layout="constrained" removes the margin
+        self.canvas_switching_ax = self.canvas_switching_fig.add_subplot(111)
         self.canvas_switching = FigureCanvasTkAgg(self.canvas_switching_fig, master=self.frame_canvas_switching)
         self.canvas_switching_toolbar = NavigationToolbar2Tk(self.canvas_switching, self.frame_canvas_switching)
         self.canvas_switching_toolbar.update()
@@ -356,7 +359,8 @@ class UserInterface(tkinter.Tk):
 
         self.frame_canvas_exchange = tkinter.Frame(self.notebook_row_graph)
         self.notebook_row_graph.add(self.frame_canvas_exchange, text="Exchange Bias", compound="center")
-        self.canvas_exchange_fig, self.canvas_exchange_ax = plt.subplots(figsize=(6, 4), dpi=self.winfo_fpixels('1i'), layout="constrained")   # layout="constrained" removes the margin
+        self.canvas_exchange_fig = Figure(figsize=(6, 4), layout="constrained")     # layout="constrained" removes the margin
+        self.canvas_exchange_ax = self.canvas_exchange_fig.add_subplot(111)
         self.canvas_exchange = FigureCanvasTkAgg(self.canvas_exchange_fig, master=self.frame_canvas_exchange)
         self.canvas_exchange_toolbar = NavigationToolbar2Tk(self.canvas_exchange, self.frame_canvas_exchange)
         self.canvas_exchange_toolbar.update()
@@ -365,7 +369,8 @@ class UserInterface(tkinter.Tk):
 
         self.frame_canvas_amp_y = tkinter.Frame(self.frame_graphs)
         self.frame_canvas_amp_y.grid(row=1, column=0, sticky="nsew")
-        self.canvas_amp_y_fig, self.canvas_amp_y_ax = plt.subplots(figsize=(6, 4), dpi=self.winfo_fpixels('1i'))   # layout="constrained" removes the margin
+        self.canvas_amp_y_fig = Figure(figsize=(6, 4))
+        self.canvas_amp_y_ax = self.canvas_amp_y_fig.add_subplot(111)
         self.canvas_amp_y = FigureCanvasTkAgg(self.canvas_amp_y_fig, master=self.frame_canvas_amp_y)
         self.canvas_amp_y_toolbar = NavigationToolbar2Tk(self.canvas_amp_y, self.frame_canvas_amp_y)
         self.canvas_amp_y_toolbar.update()

@@ -190,6 +190,7 @@ class UserInterface(tkinter.Tk):
         self.frame_motion = tkinter.Frame(self.frame_right)
         self.frame_motion.pack(side="top", fill="x")
 
+        # Motion Control
         control_panel_size = 400
         self.frame_motion_control = tkinter.LabelFrame(self.frame_motion, text="Motor Control", width=control_panel_size, height=control_panel_size)
         self.frame_motion_control.grid_propagate(False)
@@ -199,10 +200,6 @@ class UserInterface(tkinter.Tk):
             self.frame_motion_control.rowconfigure(i, weight=1)
             self.frame_motion_control.columnconfigure(i, weight=1)
 
-        self.frame_motion_config = tkinter.LabelFrame(self.frame_motion, text="Iteration Config")
-        self.frame_motion_config.pack(side="right", fill="both", expand=True)
-
-        # Motion Control
         arrow_button_font = ('TkDefaultFont', 24)
         self.label_motion_coordinate = tkinter.Label(self.frame_motion_control, text="x: 0\ny: 0")
         self.button_motion_control_up = tkinter.Button(self.frame_motion_control, text="y-", font=arrow_button_font, command=lambda: self.move(y=-100, relative=True))
@@ -217,6 +214,9 @@ class UserInterface(tkinter.Tk):
         self.button_motion_control_right.grid(row=1, column=2, sticky="nsew")
 
         # Iteration Config
+        self.frame_motion_config = tkinter.LabelFrame(self.frame_motion, text="Iteration Config")
+        self.frame_motion_config.pack(side="right", fill="both", expand=True)
+
         self.label_random = tkinter.Label(self.frame_motion_config, text="Something " * 5, justify="left", anchor="w")
         self.label_random.pack()
 

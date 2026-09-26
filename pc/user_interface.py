@@ -73,8 +73,9 @@ class UserInterface(tkinter.Tk):
     These functions are triggered by the user and are not placeholders.
     """
 
-    def set_vertex_to_current(self, vertex_index: int):
-        pass
+    def set_vertex_to_current(self, i: int, j: int):
+        self.value_wafer_edge_x[(i, j)].set(self.current_position[0])
+        self.value_wafer_edge_y[(i, j)].set(self.current_position[1])
 
     def set_vertex_value(self, vertex_index: int):
         if vertex_indics[vertex_index] in self.value_wafer_edge_y:
@@ -300,19 +301,19 @@ class UserInterface(tkinter.Tk):
                 self.input_wafer_edge_y[(i, j)] = tkinter.Spinbox(self.frame_iteration_config, from_=-9999, to=9999, increment=1, textvariable=self.value_wafer_edge_y[(i, j)])
                 self.input_wafer_edge_y[(i, j)].grid(row=3*i+3, column=3*j+1, columnspan=2, sticky="ew")
 
-                self.button_wafer_edge[(i, j)] = tkinter.Button(self.frame_iteration_config, text="Set to current")
+                self.button_wafer_edge[(i, j)] = tkinter.Button(self.frame_iteration_config, text="Set to current", command=lambda *args, i=i, j=j: self.set_vertex_to_current(i, j))
                 self.button_wafer_edge[(i, j)].grid(row=3*i+1, column=3*j+2, sticky="e")
 
         self.label_points_per_row = tkinter.Label(self.frame_iteration_config, text="Data Points per Row", anchor="w")
         self.label_points_per_row.grid(row=7, column=0, columnspan=3, sticky="w")
         self.value_points_per_row = tkinter.IntVar(value=10)
-        self.input_points_per_row = tkinter.Spinbox(self.frame_iteration_config, from_=0, to=500, increment=1, textvariable=self.value_points_per_row)
+        self.input_points_per_row = tkinter.Spinbox(self.frame_iteration_config, from_=1, to=500, increment=1, textvariable=self.value_points_per_row)
         self.input_points_per_row.grid(row=7, column=3, columnspan=3, sticky="ew")
 
         self.label_points_per_column = tkinter.Label(self.frame_iteration_config, text="Data Points per Column", anchor="w")
         self.label_points_per_column.grid(row=8, column=0, columnspan=3, sticky="w")
         self.value_points_per_column = tkinter.IntVar(value=1)
-        self.input_points_per_column = tkinter.Spinbox(self.frame_iteration_config, from_=0, to=500, increment=1, textvariable=self.value_points_per_column)
+        self.input_points_per_column = tkinter.Spinbox(self.frame_iteration_config, from_=1, to=500, increment=1, textvariable=self.value_points_per_column)
         self.input_points_per_column.grid(row=8, column=3, columnspan=3, sticky="ew")
 
         self.label_start_edge = tkinter.Label(self.frame_iteration_config, text="Starting Position", justify="left", anchor="w")

@@ -175,7 +175,8 @@ class UserInterface(tkinter.Tk):
         self.input_refresh = tkinter.Button(self.frame_file, text="Refresh", command=self.refresh)
         self.input_refresh.grid(row=1, column=5, sticky="nsew", padx=5)
 
-        self.canvas_main_fig, self.canvas_main_ax = plt.subplots(figsize=(6, 4), dpi=100, layout="constrained")
+        print("Screen width:", self.winfo_screenwidth())    # Not 2056
+        self.canvas_main_fig, self.canvas_main_ax = plt.subplots(figsize=(6, 4), dpi=100, layout="constrained")     # layout="constrained" removes the margin
         self.canvas_main = FigureCanvasTkAgg(self.canvas_main_fig, master=self.frame_left)
         self.update_canvas_main([], [])
         self.canvas_main_toolbar = NavigationToolbar2Tk(self.canvas_main, self.frame_left)
@@ -198,7 +199,7 @@ class UserInterface(tkinter.Tk):
             self.frame_motion_control.rowconfigure(i, weight=1)
             self.frame_motion_control.columnconfigure(i, weight=1)
 
-        self.frame_motion_config = tkinter.Frame(self.frame_motion)
+        self.frame_motion_config = tkinter.LabelFrame(self.frame_motion, text="Iteration Config")
         self.frame_motion_config.pack(side="right", fill="both", expand=True)
 
         # Motion Control
@@ -215,8 +216,73 @@ class UserInterface(tkinter.Tk):
         self.button_motion_control_left.grid(row=1, column=0, sticky="nsew")
         self.button_motion_control_right.grid(row=1, column=2, sticky="nsew")
 
+        # Iteration Config
         self.label_random = tkinter.Label(self.frame_motion_config, text="Something " * 5, justify="left", anchor="w")
         self.label_random.pack()
+
+        # Start / Stop Frame
+        self.frame_stop = tkinter.Frame(self.frame_right, width=300)
+        self.frame_stop.pack(side="left", fill="both")
+        self.frame_stop.pack_propagate(False)
+
+        stop_button_font = ('TkDefaultFont', 36)
+        self.button_start = tkinter.Button(self.frame_stop, text="Start", font=stop_button_font)
+        self.button_start.pack(side="top", fill="x")
+
+        self.button_stop = tkinter.Button(self.frame_stop, text="Stop", font=stop_button_font, fg="red")
+        self.button_stop.pack(side="top", fill="x")
+
+        # Graph Frame
+        self.frame_graphs = tkinter.Frame(self.frame_right)
+        self.frame_graphs.pack(side="right", fill="both", expand=True)
+        self.frame_graphs.grid_propagate(False)
+
+        self.frame_graphs.rowconfigure(0, weight=1)
+        self.frame_graphs.rowconfigure(1, weight=1)
+        self.frame_graphs.columnconfigure(0, weight=1)
+
+        self.notebook_row_graph = ttk.Notebook(self.frame_graphs)
+        self.notebook_row_graph.grid(row=0, column=0, sticky="nsew")
+
+        self.frame_canvas_position = tkinter.Frame(self.notebook_row_graph)
+        self.notebook_row_graph.add(self.frame_canvas_position, text="Switching Field", compound="center")
+        self.canvas_position_fig, self.canvas_position_ax = plt.subplots(figsize=(6, 4), dpi=50, layout="constrained")   # layout="constrained" removes the margin
+        self.canvas_position = FigureCanvasTkAgg(self.canvas_position_fig, master=self.frame_canvas_position)
+        self.canvas_position_toolbar = NavigationToolbar2Tk(self.canvas_position, self.frame_canvas_position)
+        self.canvas_position_toolbar.update()
+        self.canvas_position_wedget = self.canvas_position.get_tk_widget()
+        self.canvas_position_wedget.pack(side="top", fill="both", expand=True)
+
+        self.frame_canvas_switching = tkinter.Frame(self.notebook_row_graph)
+        self.notebook_row_graph.add(self.frame_canvas_switching, text="Switching Field", compound="center")
+        self.canvas_switching_fig, self.canvas_switching_ax = plt.subplots(figsize=(6, 4), dpi=50, layout="constrained")   # layout="constrained" removes the margin
+        self.canvas_switching = FigureCanvasTkAgg(self.canvas_switching_fig, master=self.frame_canvas_switching)
+        self.canvas_switching_toolbar = NavigationToolbar2Tk(self.canvas_switching, self.frame_canvas_switching)
+        self.canvas_switching_toolbar.update()
+        self.canvas_switching_wedget = self.canvas_switching.get_tk_widget()
+        self.canvas_switching_wedget.pack(side="top", fill="both", expand=True)
+
+        self.frame_canvas_exchange = tkinter.Frame(self.notebook_row_graph)
+        self.notebook_row_graph.add(self.frame_canvas_exchange, text="Exchange Bias", compound="center")
+        self.canvas_exchange_fig, self.canvas_exchange_ax = plt.subplots(figsize=(6, 4), dpi=50, layout="constrained")   # layout="constrained" removes the margin
+        self.canvas_exchange = FigureCanvasTkAgg(self.canvas_exchange_fig, master=self.frame_canvas_exchange)
+        self.canvas_exchange_toolbar = NavigationToolbar2Tk(self.canvas_exchange, self.frame_canvas_exchange)
+        self.canvas_exchange_toolbar.update()
+        self.canvas_exchange_wedget = self.canvas_exchange.get_tk_widget()
+        self.canvas_exchange_wedget.pack(side="top", fill="both", expand=True)
+
+        self.frame_canvas_amp_y = tkinter.Frame(self.frame_graphs)
+        self.frame_canvas_amp_y.grid(row=1, column=0, sticky="nsew")
+        self.canvas_amp_y_fig, self.canvas_amp_y_ax = plt.subplots(figsize=(6, 4), dpi=50)   # layout="constrained" removes the margin
+        self.canvas_amp_y = FigureCanvasTkAgg(self.canvas_amp_y_fig, master=self.frame_canvas_amp_y)
+        self.canvas_amp_y_toolbar = NavigationToolbar2Tk(self.canvas_amp_y, self.frame_canvas_amp_y)
+        self.canvas_amp_y_toolbar.update()
+        self.canvas_amp_y_wedget = self.canvas_amp_y.get_tk_widget()
+        self.canvas_amp_y_wedget.pack(side="top", fill="both", expand=True)
+
+        self.update_canvas_position()
+        self.update_canvas_row([1,2,3], [2,4,6])
+        self.update_canvas_amp_y()
 
     """
     ------------ Automatically Triggered Functions ------------
@@ -231,11 +297,16 @@ class UserInterface(tkinter.Tk):
 
     # Update canvas
 
-    def update_canvas_main(self, x_values: np.ndarray | list[float], y_values: np.ndarray | list[float], output_file_path: Path | str | None = None):
+    def update_canvas_main(
+        self,
+        x_values: np.ndarray | list[float] = [],
+        y_values: np.ndarray | list[float] = [],
+        output_file_path: Path | str | None = None
+    ):
 
         self.canvas_main_ax.clear()
         self.canvas_main_ax.plot(x_values, y_values, color="black", marker='s', markerfacecolor='none', linewidth=1)
-        self.canvas_main_ax.set_xlabel("Field (kG)")
+        self.canvas_main_ax.set_xlabel("Magnetic Field (kG)")
         self.canvas_main_ax.set_ylabel("X")
         self.canvas_main_ax.grid()
         self.canvas_main_ax.minorticks_on()
@@ -243,6 +314,73 @@ class UserInterface(tkinter.Tk):
 
         if output_file_path:
             self.canvas_main_fig.savefig(output_file_path, dpi=300, transparent=False, bbox_inches='tight')
+
+    def update_canvas_amp_y(
+        self,
+        x_values: np.ndarray | list[float] = [],
+        y_values: np.ndarray | list[float] = []
+    ):
+        self.canvas_amp_y_ax.clear()
+        self.canvas_amp_y_ax.plot(x_values, y_values, color="black", marker='s', markerfacecolor='none', linewidth=1)
+        self.canvas_amp_y_ax.set_xlabel("Magnetic Field (kG)")
+        self.canvas_amp_y_ax.set_ylabel("Y")
+        self.canvas_amp_y_ax.grid()
+        self.canvas_amp_y_ax.minorticks_on()
+        self.canvas_amp_y_ax.grid(which='minor', linestyle=':', linewidth=0.5, color='lightgray')
+
+    def update_canvas_position(
+            self,
+            vertices: list[tuple[int, int]] = [(200, 40), (-200, 40), (-200, -40), (200, -40)],
+            probing_points: list[tuple[int, int]] = [(0,0)],
+            current_position: tuple[int, int] = (0,0)
+        ):
+
+        vertices = np.array(vertices)
+        probing_points = np.array(probing_points)
+
+        self.canvas_position_ax.clear()
+        self.canvas_position_ax.fill(vertices[:, 0], vertices[:, 1], facecolor='none', edgecolor='black', linewidth=1, label="Wafer")
+        self.canvas_position_ax.plot(probing_points[:, 0], probing_points[:, 1], color='blue', marker="o", linewidth=1, label="Path")
+        self.canvas_position_ax.axhline(y=current_position[1], color='lightgray', linewidth=1, label="Current Position")
+        self.canvas_position_ax.axvline(x=current_position[0], color='lightgray', linewidth=1)
+        self.canvas_position_ax.set_xlabel("x")
+        self.canvas_position_ax.set_ylabel("y")
+        self.canvas_position_ax.invert_xaxis()
+        self.canvas_position_ax.legend(ncols=3, loc="lower center", bbox_to_anchor=(0.5, 1.02), frameon=False)
+        self.canvas_position_ax.set_aspect('equal')     # Set x:y = 1:1
+
+        pass
+
+    def update_canvas_row(
+        self,
+        x_values: np.ndarray | list[float] = [],
+        y_values: np.ndarray | list[float] = [],
+        color_map: bool = True,
+        output_file_path: Path | str | None = None
+    ):
+
+        self.canvas_switching_ax.clear()
+        self.canvas_switching_ax.plot(x_values, y_values, color="black", marker='s', markerfacecolor='none', linewidth=1)
+        self.canvas_switching_ax.set_xlabel("Postition")
+        self.canvas_switching_ax.set_ylabel("Switching Field")
+        self.canvas_switching_ax.grid()
+        self.canvas_switching_ax.minorticks_on()
+        self.canvas_switching_ax.grid(which='minor', linestyle=':', linewidth=0.5, color='lightgray')
+
+        if output_file_path:
+            self.canvas_switching_fig.savefig(output_file_path, dpi=300, transparent=False, bbox_inches='tight')
+
+        
+        self.canvas_exchange_ax.clear()
+        self.canvas_exchange_ax.plot(x_values, y_values, color="black", marker='s', markerfacecolor='none', linewidth=1)
+        self.canvas_exchange_ax.set_xlabel("Postition")
+        self.canvas_exchange_ax.set_ylabel("Exchange Bias")
+        self.canvas_exchange_ax.grid()
+        self.canvas_exchange_ax.minorticks_on()
+        self.canvas_exchange_ax.grid(which='minor', linestyle=':', linewidth=0.5, color='lightgray')
+
+        if output_file_path:
+            self.canvas_exchange_fig.savefig(output_file_path, dpi=300, transparent=False, bbox_inches='tight')
 
     """
     ------------ Function Placeholders ------------

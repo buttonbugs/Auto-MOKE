@@ -189,7 +189,7 @@ class UserInterface(tkinter.Tk):
         self.label_random = tkinter.Label(self.frame_right, text="Something", justify="left", anchor="w")
         self.label_random.pack()
 
-    def canvas_main_update(self, x_values: np.ndarray | list[float], y_values: np.ndarray | list[float]):
+    def canvas_main_update(self, x_values: np.ndarray | list[float], y_values: np.ndarray | list[float], output_file_path: Path | str | None = None):
 
         self.canvas_main_ax.clear()
         self.canvas_main_ax.plot(x_values, y_values, color="black", marker='s', markerfacecolor='none', linewidth=1)
@@ -198,6 +198,9 @@ class UserInterface(tkinter.Tk):
         self.canvas_main_ax.grid()
         self.canvas_main_ax.minorticks_on()
         self.canvas_main_ax.grid(which='minor', linestyle=':', linewidth=0.5, color='lightgray')
+
+        if output_file_path:
+            self.canvas_main_fig.savefig(output_file_path, dpi=300, transparent=False, bbox_inches='tight')
 
 if __name__ == "__main__":
 

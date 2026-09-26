@@ -117,17 +117,11 @@ class UserInterface(tkinter.Tk):
         self.frame_file = tkinter.Frame(self.frame_left, borderwidth=1, relief=tkinter.SOLID)
         self.frame_file.pack(side="top", fill="x", pady=10)
 
-        self.frame_file.rowconfigure(0, weight=1)
-        self.frame_file.rowconfigure(1, weight=1)
-        self.frame_file.rowconfigure(2, weight=1)
-        self.frame_file.rowconfigure(3, weight=1)
+        for i in range(4):
+            self.frame_file.rowconfigure(i, weight=1)
 
-        self.frame_file.columnconfigure(0, weight=1)
-        self.frame_file.columnconfigure(1, weight=1)
-        self.frame_file.columnconfigure(2, weight=1)
-        self.frame_file.columnconfigure(3, weight=1)
-        self.frame_file.columnconfigure(4, weight=1)
-        self.frame_file.columnconfigure(5, weight=2)
+        for i in range(6):
+            self.frame_file.columnconfigure(i, weight=1)
 
         self.label_data_file_name = tkinter.Label(self.frame_file, text="Data file name", anchor="w")
         self.label_data_file_name.grid(row=0, column=0, sticky="nsew", padx=5)

@@ -19,17 +19,7 @@ class AutoMOKE(UserInterface):
 
     def command_callback(self, current_x: int, current_y: int):
         self.update_label_coordinate(current_x, current_y)
-        self.current_position[:] = [current_x, current_y]
-
-        # Threading Config
-        def canvas_position_thread_function():
-            self.update_canvas_position()
-            if [current_x, current_y] != self.current_position.tolist():
-                self.update_canvas_position()
-
-        if not (hasattr(self, "canvas_position_thread") and self.canvas_position_thread.is_alive()):
-            self.canvas_position_thread = threading.Thread(target=canvas_position_thread_function, daemon=True)
-            self.canvas_position_thread.start()
+        self.update_canvas_position()
 
     def start(self):
         print("The start button is clicked.")

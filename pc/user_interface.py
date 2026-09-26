@@ -12,6 +12,7 @@ pip install pyvisa
 # User Interface
 import tkinter
 from tkinter import ttk
+import threading
 
 # Plotting
 import numpy as np
@@ -71,6 +72,17 @@ class UserInterface(tkinter.Tk):
     ------------ Manually Triggered Functions ------------
     These functions are triggered by the user and are not placeholders.
     """
+
+    def set_vertex_to_current(self, vertex_index: int):
+        pass
+
+    def set_vertex_value(self, vertex_index: int):
+        if vertex_indics[vertex_index] in self.value_wafer_edge_y:
+            self.vertices[vertex_index] = [
+                int(self.value_wafer_edge_x[vertex_indics[vertex_index]].get()),
+                int(self.value_wafer_edge_y[vertex_indics[vertex_index]].get())
+            ]
+            self.update_canvas_position()
 
     def refresh(self):
 
@@ -268,6 +280,7 @@ class UserInterface(tkinter.Tk):
         for i, vertical_name in enumerate(["Top", "Bottom"]):
             for j, horizona_name in enumerate(["Left", "Right"]):
 
+                vertex_index = vertex_indics.index((i, j))
                 self.name_wafer_edge[(i, j)] = (vertical_name, horizona_name)
 
                 self.label_wafer_edge[(i, j)] = tkinter.Label(self.frame_iteration_config, text=f"{vertical_name} {horizona_name}", justify="left", anchor="w")
@@ -275,13 +288,15 @@ class UserInterface(tkinter.Tk):
 
                 self.label_wafer_edge_x[(i, j)] = tkinter.Label(self.frame_iteration_config, text="x", justify="left", anchor="w")
                 self.label_wafer_edge_x[(i, j)].grid(row=3*i+2, column=3*j, sticky="ew")
-                self.value_wafer_edge_x[(i, j)] = tkinter.IntVar(value=self.vertices[vertex_indics.index((i, j))][0])
+                self.value_wafer_edge_x[(i, j)] = tkinter.IntVar(value=self.vertices[vertex_index][0])
+                self.value_wafer_edge_x[(i, j)].trace_add("write", lambda *args, vertex_index = vertex_index: self.set_vertex_value(vertex_index))
                 self.input_wafer_edge_x[(i, j)] = tkinter.Spinbox(self.frame_iteration_config, from_=-9999, to=9999, increment=1, textvariable=self.value_wafer_edge_x[(i, j)])
                 self.input_wafer_edge_x[(i, j)].grid(row=3*i+2, column=3*j+1, columnspan=2, sticky="ew")
 
                 self.label_wafer_edge_y[(i, j)] = tkinter.Label(self.frame_iteration_config, text="y", justify="left", anchor="w")
                 self.label_wafer_edge_y[(i, j)].grid(row=3*i+3, column=3*j, sticky="ew")
-                self.value_wafer_edge_y[(i, j)] = tkinter.IntVar(value=self.vertices[vertex_indics.index((i, j))][1])
+                self.value_wafer_edge_y[(i, j)] = tkinter.IntVar(value=self.vertices[vertex_index][1])
+                self.value_wafer_edge_y[(i, j)].trace_add("write", lambda *args, vertex_index = vertex_index: self.set_vertex_value(vertex_index))
                 self.input_wafer_edge_y[(i, j)] = tkinter.Spinbox(self.frame_iteration_config, from_=-9999, to=9999, increment=1, textvariable=self.value_wafer_edge_y[(i, j)])
                 self.input_wafer_edge_y[(i, j)].grid(row=3*i+3, column=3*j+1, columnspan=2, sticky="ew")
 
@@ -403,6 +418,7 @@ class UserInterface(tkinter.Tk):
     def update_label_coordinate(self, x: int, y: int):
 
         self.label_motion_coordinate.config(text=f"x: {x}\ny: {y}")
+        self.current_position[:] = [x, y]
 
     # Update canvas
 
@@ -439,18 +455,33 @@ class UserInterface(tkinter.Tk):
 
     def update_canvas_position(self):
 
-        self.canvas_position_ax.clear()
-        self.canvas_position_ax.fill(self.vertices[:, 0], self.vertices[:, 1], facecolor='none', edgecolor='black', linewidth=1, label="Wafer")
-        self.canvas_position_ax.plot(self.data_points[:, 0], self.data_points[:, 1], color='blue', marker="o", linewidth=1, label="Path")
-        self.canvas_position_ax.axhline(y=self.current_position[1], color='lightgray', linewidth=1, label="Current Position")
-        self.canvas_position_ax.axvline(x=self.current_position[0], color='lightgray', linewidth=1)
-        self.canvas_position_ax.set_xlabel("x")
-        self.canvas_position_ax.set_ylabel("y")
-        self.canvas_position_ax.invert_xaxis()
-        self.canvas_position_ax.legend(ncols=3, loc="lower center", bbox_to_anchor=(0.5, 1.02), frameon=False)
-        self.canvas_position_ax.set_aspect('equal')     # Set x:y = 1:1
+        self.update_canvas_position_needed = True
 
-        self.canvas_position.draw()
+        def canvas_position_thread_function():
+
+            self.update_canvas_position_needed = False
+
+            if hasattr(self, "canvas_position_ax"):
+
+                self.canvas_position_ax.clear()
+                self.canvas_position_ax.fill(self.vertices[:, 0], self.vertices[:, 1], facecolor='none', edgecolor='black', linewidth=1, label="Wafer")
+                self.canvas_position_ax.plot(self.data_points[:, 0], self.data_points[:, 1], color='blue', marker="o", linewidth=1, label="Path")
+                self.canvas_position_ax.axhline(y=self.current_position[1], color='lightgray', linewidth=1, label="Current Position")
+                self.canvas_position_ax.axvline(x=self.current_position[0], color='lightgray', linewidth=1)
+                self.canvas_position_ax.set_xlabel("x")
+                self.canvas_position_ax.set_ylabel("y")
+                self.canvas_position_ax.invert_xaxis()
+                self.canvas_position_ax.legend(ncols=3, loc="lower center", bbox_to_anchor=(0.5, 1.02), frameon=False)
+                self.canvas_position_ax.set_aspect('equal')     # Set x:y = 1:1
+
+                self.canvas_position.draw()
+
+                if self.update_canvas_position_needed:
+                    canvas_position_thread_function()
+
+        if not (hasattr(self, "canvas_position_thread") and self.canvas_position_thread.is_alive()):
+            self.canvas_position_thread = threading.Thread(target=canvas_position_thread_function, daemon=True)
+            self.canvas_position_thread.start()
 
     def update_canvas_row(
         self,

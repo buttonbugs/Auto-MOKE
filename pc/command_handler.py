@@ -39,7 +39,7 @@ class CommandHandler:
         if port:
             self.serial = serial.Serial(port, baudrate, timeout=timeout)
         else:
-            port_list = get_serial_port_list()
+            port_list = sorted(get_serial_port_list())
             if len(port_list) == 0:
                 print("No device is connected.")
                 quit()

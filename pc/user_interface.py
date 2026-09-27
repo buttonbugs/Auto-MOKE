@@ -36,8 +36,8 @@ enable_script = False
 regular_font = ("",16)
 regular_width = 16
 regular_pady = (10,0)
-intial_wafer_x = 400
-intial_wafer_y = 100
+intial_wafer_x = 1000
+intial_wafer_y = 200
 vertex_indics = [(0, 0), (0, 1), (1, 1), (1, 0)]
 
 class UserInterface(tkinter.Tk):
@@ -64,6 +64,9 @@ class UserInterface(tkinter.Tk):
         ])
         self.data_points = np.array([[0,0]], dtype=int)
         self.current_position = np.array([0,0])
+        self.amp_x = []
+        self.amp_y = []
+        self.magnetic_field = []
         self.points_per_row = 10
         self.points_per_column = 1
         self.is_running = False
@@ -212,7 +215,7 @@ class UserInterface(tkinter.Tk):
         self.label_data_file_name.grid(row=0, column=0, sticky="nsew", padx=5)
         self.input_data_file_name = tkinter.Entry(self.frame_file)
         self.input_data_file_name.grid(row=1, column=0, columnspan=3, sticky="nsew", padx=5, pady=(0,10))
-        self.input_data_file_name.insert(0, "A686K_Mo_CFB(1.46)_5_10m300C_r1_w2_step.01")
+        self.input_data_file_name.insert(0, "A686K_Mo_CFB(1.46)_MokePerp")
 
         self.label_tester = tkinter.Label(self.frame_file, text="Tester", anchor="w")
         self.label_tester.grid(row=0, column=3, sticky="nsew", padx=5)

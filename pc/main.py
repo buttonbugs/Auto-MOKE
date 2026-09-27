@@ -82,21 +82,21 @@ class AutoMOKE(UserInterface):
                     for workfile_data_point in workfile_data:
 
                         if not self.is_running:
-                            break
+                            return
 
                         self.power_supply.write(workfile_data_point)
                         time.sleep(wait_time)
 
                         if not self.is_running:
-                            break
+                            return
                         self.magnetic_field.append(self.gaussmeter.read()[0])
                         
                         if not self.is_running:
-                            break
+                            return
                         self.amp_x.append(self.lockin_amplifier.read(1)[0])
                         
                         if not self.is_running:
-                            break
+                            return
                         self.amp_y.append(self.lockin_amplifier.read(2)[0])
 
                         self.update_canvas_main()

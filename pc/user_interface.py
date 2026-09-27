@@ -418,7 +418,7 @@ class UserInterface(tkinter.Tk):
         self.notebook_row_graph.grid(row=0, column=0, sticky="nsew")
 
         self.frame_canvas_position = tkinter.Frame(self.notebook_row_graph)
-        self.notebook_row_graph.add(self.frame_canvas_position, text="Switching Field", compound="center")
+        self.notebook_row_graph.add(self.frame_canvas_position, text="Data Point Positions", compound="center")
         self.canvas_position_fig = Figure(figsize=(6, 4), layout="constrained")     # layout="constrained" removes the margin
         self.canvas_position_ax = self.canvas_position_fig.add_subplot(111)
         self.canvas_position = FigureCanvasTkAgg(self.canvas_position_fig, master=self.frame_canvas_position)

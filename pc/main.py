@@ -22,10 +22,13 @@ class AutoMOKE(UserInterface):
         self.update_canvas_position()
 
     def start(self):
-        print("The start button is clicked.")
+        self.is_running = True
+        self.update_status()
 
     def stop(self):
-        print("The stop button is clicked.")
+        self.is_running = False
+        self.move(*self.current_position)
+        self.update_status()
 
     def move(self, *args, **kwargs):
         self.command_handler.move(*args, **kwargs)

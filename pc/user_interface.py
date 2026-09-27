@@ -66,6 +66,7 @@ class UserInterface(tkinter.Tk):
         self.current_position = np.array([0,0])
         self.points_per_row = 10
         self.points_per_column = 1
+        self.is_running = False
 
         self.setup_user_interface()
         self.calculate_data_points()
@@ -395,10 +396,10 @@ class UserInterface(tkinter.Tk):
         self.frame_stop.pack_propagate(False)
 
         stop_button_font = ('TkDefaultFont', 24)
-        self.button_start = tkinter.Button(self.frame_stop, text="Start", font=stop_button_font)
+        self.button_start = tkinter.Button(self.frame_stop, text="Start", font=stop_button_font, command=self.start)
         self.button_start.pack(side="top", fill="x")
 
-        self.button_stop = tkinter.Button(self.frame_stop, text="Stop", font=stop_button_font, fg="red")
+        self.button_stop = tkinter.Button(self.frame_stop, text="Stop", font=stop_button_font, command=self.stop, fg="red")
         self.button_stop.pack(side="top", fill="x")
 
         # Graph Frame
@@ -457,6 +458,48 @@ class UserInterface(tkinter.Tk):
     ------------ Automatically Triggered Functions ------------
     These functions are triggered automatically by the events (not by the user) and are not placeholders.
     """
+
+    # Update enable/disable status
+
+    def update_status(self):
+
+        if self.is_running:
+            state = tkinter.DISABLED
+        else:
+            state = tkinter.NORMAL
+
+        # File Frame
+        self.input_data_file_name.config(state=state)
+        self.input_tester.config(state=state)
+        self.input_power_supply.config(state=state)
+        self.input_gaussmeter.config(state=state)
+        self.input_lockin_amp.config(state=state)
+        self.input_wait_time.config(state=state)
+        self.input_average_num.config(state=state)
+        self.input_workfile.config(state=state)
+        self.input_refresh.config(state=state)
+
+        # Motion Control
+        self.button_motion_control_up.config(state=state)
+        self.button_motion_control_down.config(state=state)
+        self.button_motion_control_left.config(state=state)
+        self.button_motion_control_right.config(state=state)
+
+        # Iteration Config
+        for i, j in self.button_wafer_edge:
+
+            self.input_wafer_edge_x[(i, j)].config(state=state)
+            self.input_wafer_edge_y[(i, j)].config(state=state)
+            self.button_wafer_edge[(i, j)].config(state=state)
+
+        self.input_points_per_row.config(state=state)
+        self.input_points_per_column.config(state=state)
+        self.input_start_edge.config(state=state)
+        self.input_motion_direction.config(state=state)
+        self.input_start_point.config(state=state)
+
+        # Start Button
+        self.button_start.config(state=state)
 
     # Update labels
 
@@ -568,9 +611,13 @@ class UserInterface(tkinter.Tk):
 
     def start(self):
         print("The start button is clicked.")
+        self.is_running = True
+        self.update_status()
 
     def stop(self):
         print("The stop button is clicked.")
+        self.is_running = False
+        self.update_status()
 
     def move(self, *args, **kwargs):
         print("The move button is clicked:", args, kwargs)

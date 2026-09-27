@@ -53,8 +53,11 @@ class CommandHandler:
 
     def reading_loop(self):
         while True:
-            self.current_x, self.current_y = eval(self.serial.readline())
-            self.callback(self.current_x, self.current_y)
+            try:
+                self.current_x, self.current_y = eval(self.serial.readline())
+                self.callback(self.current_x, self.current_y)
+            except:
+                pass
 
     def callback(self, current_x: int, current_y: int):
         print(current_x, current_y)

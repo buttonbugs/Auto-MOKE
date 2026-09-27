@@ -519,7 +519,7 @@ class UserInterface(tkinter.Tk):
         self.canvas_main_ax.clear()
         self.canvas_main_ax.plot(self.magnetic_field, self.amp_x, color="black", marker='s', markerfacecolor='none', linewidth=1)
         self.canvas_main_ax.set_xlabel("Magnetic Field (kG)")
-        self.canvas_main_ax.set_ylabel("X")
+        self.canvas_main_ax.set_ylabel("In-Phase Voltage $V_x$ (V)")
         self.canvas_main_ax.grid()
         self.canvas_main_ax.minorticks_on()
         self.canvas_main_ax.grid(which='minor', linestyle=':', linewidth=0.5, color='lightgray')
@@ -527,13 +527,17 @@ class UserInterface(tkinter.Tk):
         self.canvas_main.draw()
 
         if output_file_path:
-            self.canvas_main_fig.savefig(output_file_path, dpi=300, transparent=False, bbox_inches='tight')
+            try:
+                self.canvas_main_fig.savefig(output_file_path, dpi=300, transparent=False, bbox_inches='tight')
+
+            except:
+                print("Cannot save the graph (main). The file might be opened by other apps.")
 
     def update_canvas_amp_y(self):
         self.canvas_amp_y_ax.clear()
         self.canvas_amp_y_ax.plot(self.magnetic_field, self.amp_y, color="black", marker='s', markerfacecolor='none', linewidth=1)
         self.canvas_amp_y_ax.set_xlabel("Magnetic Field (kG)")
-        self.canvas_amp_y_ax.set_ylabel("Y")
+        self.canvas_amp_y_ax.set_ylabel("Quadrature Voltage  $V_y$ (V)")
         self.canvas_amp_y_ax.grid()
         self.canvas_amp_y_ax.minorticks_on()
         self.canvas_amp_y_ax.grid(which='minor', linestyle=':', linewidth=0.5, color='lightgray')

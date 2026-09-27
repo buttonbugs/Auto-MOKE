@@ -13,9 +13,32 @@ pip install wakepy
 from user_interface import UserInterface
 from command_handler import CommandHandler
 from instrument_manager import *
+import config
+
+from tkinter import messagebox      # Yes/No message box
+
 import threading
+from pathlib import Path
 
 from wakepy import keep     # Prevent the computer from sleeping
+
+outer_data_file_header = [
+    "Postion X (step)",
+    "Postion Y (step)",
+    "Time",
+    "File Name",
+    "Absolute Switching Field (Left) (kG)",
+    "Absolute Switching Field (Right) (kG)",
+    "Relative Switching Field (kG)",
+    "Exchange Bias (kG)",
+    "Maximum Field (kG)"
+]
+
+inner_data_file_header = [
+    "Magnetic Field (kG)",
+    "Lock-In Amp X (V)",
+    "Lock-In Amp Y (V)",
+]
 
 class AutoMOKE(UserInterface):
 
@@ -49,6 +72,37 @@ class AutoMOKE(UserInterface):
                 except:
                     pass
 
+        # Data file
+        data_file_name = self.input_data_file_name.get()
+        data_file_path_list = [(Path(file_dir) / data_file_name).with_suffix(Path(data_file_name).suffix + ".txt") for file_dir in config.data_file_dir]
+        graph_file_path_list = [(Path(file_dir) / data_file_name).with_suffix(Path(data_file_name).suffix + ".png") for file_dir in config.graph_file_dir]
+
+        # Check whether the file exists
+        for data_file_path in data_file_path_list:
+
+            if data_file_path.exists():
+
+                response = messagebox.askyesno(
+                    title="File Exists", 
+                    message=f"{data_file_path} already exist. Do you want to replace it?",
+                    parent=self
+                )
+
+                if response:
+
+                    print("TODO: add file header")
+
+                    with open(data_file_path, "w") as data_file:
+
+                        data_file.write("\t".join(outer_data_file_header) + "\n")
+
+                else:
+
+                    self.is_running = False
+                    self.stop()
+                    return
+                
+
         # Wait time
         wait_time = self.value_wait_time.get() / 1000
 
@@ -77,10 +131,21 @@ class AutoMOKE(UserInterface):
                             return
 
                     # Let the lock-in amplifier remove the initial noise
+                    time.sleep(wait_time)
                     self.lockin_amplifier.read()
                     time.sleep(wait_time)
 
                     # ------------ Inner Iteration ------------
+                    # Write file header
+                    position_suffix = f"_at_{data_point[0].item()}_{data_point[1].item()}"
+                    for data_file_path in data_file_path_list:
+
+                        data_file_path_with_position = data_file_path.with_stem(data_file_path.stem + position_suffix)
+
+                        with open(data_file_path_with_position, "w") as data_file:
+
+                            data_file.write("\t".join(inner_data_file_header) + "\n")
+
                     self.magnetic_field = []
                     self.amp_x = []
                     self.amp_y = []
@@ -94,20 +159,31 @@ class AutoMOKE(UserInterface):
 
                         if not self.is_running:
                             return
+
+                        magnetic_field_result = self.gaussmeter.read()[0]
                         self.magnetic_field.append(self.gaussmeter.read()[0])
-                        
+
                         if not self.is_running:
                             return
-                        self.amp_x.append(self.lockin_amplifier.read(1)[0])
-                        
-                        if not self.is_running:
-                            return
-                        self.amp_y.append(self.lockin_amplifier.read(2)[0])
+
+                        amp_x_result, amp_y_result = self.lockin_amplifier.read_two()[0]
+
+                        self.amp_x.append(amp_x_result)
+                        self.amp_y.append(amp_y_result)
 
                         self.update_canvas_main()
                         self.update_canvas_amp_y()
 
                         # TODO: Write data into files
+                        for data_file_path in data_file_path_list:
+
+                            data_file_path_with_position = data_file_path.with_stem(data_file_path.stem + position_suffix)
+
+                            with open(data_file_path_with_position, "a") as data_file:
+
+                                # Append a new line
+                                data_file.write(f"{magnetic_field_result}\t{amp_x_result}\t{amp_y_result}\n")
+
                         # TODO: Calculate switching field and exchange bias
 
                     if self.value_whether_to_pause.get():

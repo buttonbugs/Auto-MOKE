@@ -13,12 +13,14 @@ pip install wakepy
 from user_interface import UserInterface
 from command_handler import CommandHandler
 from instrument_manager import *
+from data_analysis import FieldAnalysis
 import config
 
 from tkinter import messagebox      # Yes/No message box
 
 import threading
 from pathlib import Path
+from datetime import datetime
 
 from wakepy import keep     # Prevent the computer from sleeping
 
@@ -113,6 +115,10 @@ class AutoMOKE(UserInterface):
 
         # ------------ Outer Iteration ------------
         with keep.presenting():
+
+            # Clean outer data
+            self.switching_field = []
+            self.exchange_bias = []
             for point_index, data_point in enumerate(self.data_points):
 
                 if point_index >= self.input_start_point.current():
@@ -144,10 +150,14 @@ class AutoMOKE(UserInterface):
 
                             data_file.write("\t".join(inner_data_file_header) + "\n")
 
+                    # Clean inner data
                     self.magnetic_field = []
                     self.amp_x = []
                     self.amp_y = []
                     for workfile_data_point in workfile_data:
+
+                        # Keep the wafer in place
+                        self.move(*data_point)
 
                         if not self.is_running:
                             return
@@ -174,7 +184,7 @@ class AutoMOKE(UserInterface):
                             self.update_canvas_main(graph_file_path_with_position)
                         self.update_canvas_amp_y()
 
-                        # TODO: Write data into inner files
+                        # Write data into inner files
                         for data_file_path in data_file_path_list:
 
                             data_file_path_with_position = data_file_path.with_stem(data_file_path.stem + position_suffix)
@@ -184,11 +194,33 @@ class AutoMOKE(UserInterface):
                                 # Append a new line
                                 data_file.write(f"{magnetic_field_result}\t{amp_x_result}\t{amp_y_result}\n")
 
-                    # TODO: Calculate switching field and exchange bias
+                    # Calculate switching field and exchange bias
+                    field_info = FieldAnalysis(self.magnetic_field, self.amp_x)
 
-                    # TODO: Write data into outer files
+                    # Write data into outer files
+                    for data_file_path in data_file_path_list:
+
+                        data_file_path_with_position = data_file_path.with_stem(data_file_path.stem + position_suffix)
+
+                        with open(data_file_path, "a") as data_file:
+
+                            data_file.write(f"{data_point[0].item()}\t{data_point[1].item()}\t")
+                            data_file.write(datetime.now().strftime("%Y-%m-%d %H:%M:%S") + "\t")
+                            data_file.write(data_file_path_with_position.name + "\t")
+                            data_file.write(f"{field_info.switching_field_left.item()}\t")
+                            data_file.write(f"{field_info.switching_field_right.item()}\t")
+                            data_file.write(f"{field_info.switching_field_relative.item()}\t")
+                            data_file.write(f"{field_info.exchange_bias.item()}\t")
+                            data_file.write(f"{field_info.field_range.item()}\t")
+                            data_file.write("\n")
+
+                    # Append data to variables
+                    self.switching_field.append(field_info.switching_field_relative)
+                    self.exchange_bias.append(field_info.exchange_bias)
 
                     if self.value_whether_to_pause.get():
+
+                        # Exit the loop (pause)
                         break
 
         self.stop()

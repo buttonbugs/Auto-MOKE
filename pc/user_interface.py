@@ -62,11 +62,19 @@ class UserInterface(tkinter.Tk):
             [-intial_wafer_x,   -intial_wafer_y],
             [intial_wafer_x,    -intial_wafer_y]
         ])
+
+        # Inner data
         self.data_points = np.array([[0,0]], dtype=int)
         self.current_position = np.array([0,0])
         self.amp_x = []
         self.amp_y = []
         self.magnetic_field = []
+
+        # Outer data
+        self.switching_field = []
+        self.exchange_bias = []
+
+        # Configuration
         self.points_per_row = 10
         self.points_per_column = 1
         self.is_running = False
@@ -450,7 +458,7 @@ class UserInterface(tkinter.Tk):
 
         self.frame_canvas_amp_y = tkinter.Frame(self.frame_graphs)
         self.frame_canvas_amp_y.grid(row=1, column=0, sticky="nsew")
-        self.canvas_amp_y_fig = Figure(figsize=(6, 4))
+        self.canvas_amp_y_fig = Figure(figsize=(6, 4), layout="constrained")
         self.canvas_amp_y_ax = self.canvas_amp_y_fig.add_subplot(111)
         self.canvas_amp_y = FigureCanvasTkAgg(self.canvas_amp_y_fig, master=self.frame_canvas_amp_y)
         self.canvas_amp_y_toolbar = NavigationToolbar2Tk(self.canvas_amp_y, self.frame_canvas_amp_y)
@@ -584,40 +592,50 @@ class UserInterface(tkinter.Tk):
 
     def update_canvas_row(
         self,
-        x_values: np.ndarray | list[float] = [],
-        y_values: np.ndarray | list[float] = [],
-        switching_fields: np.ndarray | list[float] = [],
-        exchange_bias: np.ndarray | list[float] = [],
-        color_map: bool = True,
         output_file_path: Path | str | None = None
     ):
+        num_of_data_point_taken = len(self.switching_field)
+        x_values = self.data_points[:num_of_data_point_taken,0]
+        y_values = self.data_points[:num_of_data_point_taken,1]
 
-        self.canvas_switching_ax.clear()
-        self.canvas_switching_ax.plot(x_values, switching_fields, color="black", marker='s', markerfacecolor='none', linewidth=1)
-        self.canvas_switching_ax.set_xlabel("Postition")
-        self.canvas_switching_ax.set_ylabel("Switching Field")
-        self.canvas_switching_ax.grid()
-        self.canvas_switching_ax.minorticks_on()
-        self.canvas_switching_ax.grid(which='minor', linestyle=':', linewidth=0.5, color='lightgray')
+        if self.points_per_column > 1:
 
-        self.canvas_switching.draw()
+            print("Draw color map")
 
-        if output_file_path:
-            self.canvas_switching_fig.savefig(output_file_path, dpi=300, transparent=False, bbox_inches='tight')
+        else:
 
-        
-        self.canvas_exchange_ax.clear()
-        self.canvas_exchange_ax.plot(x_values, exchange_bias, color="black", marker='s', markerfacecolor='none', linewidth=1)
-        self.canvas_exchange_ax.set_xlabel("Postition")
-        self.canvas_exchange_ax.set_ylabel("Exchange Bias")
-        self.canvas_exchange_ax.grid()
-        self.canvas_exchange_ax.minorticks_on()
-        self.canvas_exchange_ax.grid(which='minor', linestyle=':', linewidth=0.5, color='lightgray')
+            self.canvas_switching_ax.clear()
+            self.canvas_switching_ax.plot(x_values, self.switching_field, color="black", marker='s', markerfacecolor='none', linewidth=1)
+            self.canvas_switching_ax.set_xlabel("Postition")
+            self.canvas_switching_ax.set_ylabel("Switching Field (kG)")
+            self.canvas_switching_ax.grid()
+            self.canvas_switching_ax.minorticks_on()
+            self.canvas_switching_ax.grid(which='minor', linestyle=':', linewidth=0.5, color='lightgray')
 
-        self.canvas_exchange.draw()
+            self.canvas_switching.draw()
 
-        if output_file_path:
-            self.canvas_exchange_fig.savefig(output_file_path, dpi=300, transparent=False, bbox_inches='tight')
+            if output_file_path:
+                try:
+                    self.canvas_switching_fig.savefig(output_file_path, dpi=300, transparent=False, bbox_inches='tight')
+                except:
+                    print("Cannot save the graph (switching). The file might be opened by other apps.")
+
+            
+            self.canvas_exchange_ax.clear()
+            self.canvas_exchange_ax.plot(x_values, self.exchange_bias, color="black", marker='s', markerfacecolor='none', linewidth=1)
+            self.canvas_exchange_ax.set_xlabel("Postition")
+            self.canvas_exchange_ax.set_ylabel("Exchange Bias (kG)")
+            self.canvas_exchange_ax.grid()
+            self.canvas_exchange_ax.minorticks_on()
+            self.canvas_exchange_ax.grid(which='minor', linestyle=':', linewidth=0.5, color='lightgray')
+
+            self.canvas_exchange.draw()
+
+            if output_file_path:
+                try:
+                    self.canvas_exchange_fig.savefig(output_file_path, dpi=300, transparent=False, bbox_inches='tight')
+                except:
+                    print("Cannot save the graph (exchange bias). The file might be opened by other apps.")
 
     """
     ------------ Function Placeholders ------------

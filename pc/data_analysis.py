@@ -42,10 +42,10 @@ class FieldAnalysis:
 
         self.switching_fields = x_intersections
 
-        self.switching_field_left = left_x_intersection,
-        self.switching_field_right = right_x_intersection,
-        self.switching_field_relative = (right_x_intersection - left_x_intersection) / 2,
-        self.exchange_bias = (right_x_intersection + left_x_intersection) / 2,
+        self.switching_field_left = left_x_intersection
+        self.switching_field_right = right_x_intersection
+        self.switching_field_relative = (right_x_intersection - left_x_intersection) / 2
+        self.exchange_bias = (right_x_intersection + left_x_intersection) / 2
         self.field_range = (np.max(x_values) - np.min(x_values)) / 2
 
     def get_polygon_horizontal_intersection(self, x: np.ndarray, y: np.ndarray, y_line: float | np.float64):

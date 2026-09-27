@@ -61,7 +61,7 @@ class AutoMOKE(UserInterface):
         self.power_supply.output(ON)
 
         # ------------ Outer Iteration ------------
-        with keep.running():
+        with keep.presenting():
             for point_index, data_point in enumerate(self.data_points):
 
                 if point_index >= self.input_start_point.current():

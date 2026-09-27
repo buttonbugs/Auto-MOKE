@@ -29,6 +29,7 @@ outer_data_file_header = [
     "Postion Y (step)",
     "Time",
     "File Name",
+    "Tester",
     "Switching Field (Left) (kG)",
     "Switching Field (Right) (kG)",
     "Relative Switching Field (kG)",
@@ -207,6 +208,7 @@ class AutoMOKE(UserInterface):
                             data_file.write(f"{data_point[0].item()}\t{data_point[1].item()}\t")
                             data_file.write(datetime.now().strftime("%Y-%m-%d %H:%M:%S") + "\t")
                             data_file.write(data_file_path_with_position.name + "\t")
+                            data_file.write(self.input_tester.get() + "\t")
                             data_file.write(f"{field_info.switching_field_left.item()}\t")
                             data_file.write(f"{field_info.switching_field_right.item()}\t")
                             data_file.write(f"{field_info.switching_field_relative.item()}\t")
@@ -217,6 +219,10 @@ class AutoMOKE(UserInterface):
                     # Append data to variables
                     self.switching_field.append(field_info.switching_field_relative)
                     self.exchange_bias.append(field_info.exchange_bias)
+
+                    # Plot row graphs and save graphs
+                    for graph_file_path in graph_file_path_list:
+                        self.update_canvas_row(graph_file_path)
 
                     if self.value_whether_to_pause.get():
 

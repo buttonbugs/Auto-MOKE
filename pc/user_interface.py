@@ -482,7 +482,7 @@ class UserInterface(tkinter.Tk):
 
         # File Frame
         self.input_data_file_name.config(state=state)
-        self.input_tester.config(state=state)
+        # self.input_tester.config(state=state)
         self.input_power_supply.config(state=state)
         self.input_gaussmeter.config(state=state)
         self.input_lockin_amp.config(state=state)
@@ -598,6 +598,9 @@ class UserInterface(tkinter.Tk):
         x_values = self.data_points[:num_of_data_point_taken,0]
         y_values = self.data_points[:num_of_data_point_taken,1]
 
+        switching_suffix = "_switching_field"
+        exchange_suffix = "_exchange_bias"
+
         if self.points_per_column > 1:
 
             print("Draw color map")
@@ -616,7 +619,8 @@ class UserInterface(tkinter.Tk):
 
             if output_file_path:
                 try:
-                    self.canvas_switching_fig.savefig(output_file_path, dpi=300, transparent=False, bbox_inches='tight')
+                    switching_graph_path = output_file_path.with_stem(output_file_path.stem + switching_suffix)
+                    self.canvas_switching_fig.savefig(switching_graph_path, dpi=300, transparent=False, bbox_inches='tight')
                 except:
                     print("Cannot save the graph (switching). The file might be opened by other apps.")
 
@@ -633,7 +637,8 @@ class UserInterface(tkinter.Tk):
 
             if output_file_path:
                 try:
-                    self.canvas_exchange_fig.savefig(output_file_path, dpi=300, transparent=False, bbox_inches='tight')
+                    exchange_bias_path = output_file_path.with_stem(output_file_path.stem + exchange_suffix)
+                    self.canvas_exchange_fig.savefig(exchange_bias_path, dpi=300, transparent=False, bbox_inches='tight')
                 except:
                     print("Cannot save the graph (exchange bias). The file might be opened by other apps.")
 

@@ -90,8 +90,6 @@ class AutoMOKE(UserInterface):
 
                 if response:
 
-                    print("TODO: add file header")
-
                     with open(data_file_path, "w") as data_file:
 
                         data_file.write("\t".join(outer_data_file_header) + "\n")
@@ -171,10 +169,11 @@ class AutoMOKE(UserInterface):
                         self.amp_x.append(amp_x_result)
                         self.amp_y.append(amp_y_result)
 
-                        self.update_canvas_main()
+                        for graph_file_path in graph_file_path_list:
+                            self.update_canvas_main(graph_file_path)
                         self.update_canvas_amp_y()
 
-                        # TODO: Write data into files
+                        # TODO: Write data into inner files
                         for data_file_path in data_file_path_list:
 
                             data_file_path_with_position = data_file_path.with_stem(data_file_path.stem + position_suffix)
@@ -184,7 +183,9 @@ class AutoMOKE(UserInterface):
                                 # Append a new line
                                 data_file.write(f"{magnetic_field_result}\t{amp_x_result}\t{amp_y_result}\n")
 
-                        # TODO: Calculate switching field and exchange bias
+                    # TODO: Calculate switching field and exchange bias
+
+                    # TODO: Write data into outer files
 
                     if self.value_whether_to_pause.get():
                         break

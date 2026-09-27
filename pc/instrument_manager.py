@@ -471,7 +471,35 @@ class SR830:
         except:
             print("read() Error")
             return 0.0, ''
-        
+
+    def read_two(self, measurement_1: int = 1, measurement_2: int = 2, raise_error: bool = False):
+        """
+        Read data from the instrument.
+
+        Args:
+            measurement_n (int): The parameter to be measured.
+                Parameters:
+                - `1`: Queries the X (in-phase) component
+                - `2`: Queries the Y (out-of-phase) component
+                - `3`: Queries the R (magnitude/amplitude) component
+                - `4`: Queries the θ (phase) component
+
+            raise_error (bool): Whether to raise the error if an error occurs.
+
+        Returns:
+            tuple[tuple[float], str]: The result.
+        """
+        if raise_error:
+            result = self.instr.query(f'SNAP? {measurement_1},{measurement_2}')
+            return eval(result), result
+
+        # (else)
+        try:
+            result = self.instr.query(f'SNAP? {measurement_1},{measurement_2}')
+            return eval(result), result
+        except:
+            print("read() Error")
+            return 0.0, ''
     def cleanup(self):
         self.instr.close()      # Close the session (Disconnect the instrument)
 

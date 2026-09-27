@@ -48,41 +48,43 @@ class AutoMOKE(UserInterface):
         # ------------ Outer Iteration ------------
         for point_index, data_point in enumerate(self.data_points):
 
-            # Move to the data point position
-            self.move(*data_point)
+            if point_index >= self.input_start_edge.current():
 
-            # Wait until it reaches the opsition
-            while self.current_position.tolist() != data_point.tolist():
-                time.sleep(0.01)
-                if not self.is_running:
-                    return
+                # Move to the data point position
+                self.move(*data_point)
 
-            # ------------ Inner Iteration ------------
-            self.amp_x = []
-            self.amp_y = []
-            for workfile_data_point in workfile_data:
+                # Wait until it reaches the opsition
+                while self.current_position.tolist() != data_point.tolist():
+                    time.sleep(0.01)
+                    if not self.is_running:
+                        return
 
-                if not self.is_running:
+                # ------------ Inner Iteration ------------
+                self.amp_x = []
+                self.amp_y = []
+                for workfile_data_point in workfile_data:
+
+                    if not self.is_running:
+                        break
+
+                    self.power_supply.write(workfile_data_point)
+                    time.sleep(wait_time)
+
+                    if not self.is_running:
+                        break
+                    self.magnetic_field.append(self.gaussmeter.read()[0])
+                    
+                    if not self.is_running:
+                        break
+                    self.amp_x.append(self.lockin_amplifier.read(1)[0])
+                    
+                    if not self.is_running:
+                        break
+                    self.amp_y.append(self.lockin_amplifier.read(2)[0])
+                    print(self.amp_x[-1])
+
+                if self.value_whether_to_pause.get():
                     break
-
-                self.power_supply.write(workfile_data_point)
-                time.sleep(wait_time)
-
-                if not self.is_running:
-                    break
-                self.magnetic_field.append(self.gaussmeter.read()[0])
-                
-                if not self.is_running:
-                    break
-                self.amp_x.append(self.lockin_amplifier.read(1)[0])
-                
-                if not self.is_running:
-                    break
-                self.amp_y.append(self.lockin_amplifier.read(2)[0])
-                print(self.amp_x[-1])
-
-            if self.value_whether_to_pause.get():
-                break
 
         self.stop()
 

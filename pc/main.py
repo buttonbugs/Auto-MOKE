@@ -27,11 +27,11 @@ outer_data_file_header = [
     "Postion Y (step)",
     "Time",
     "File Name",
-    "Absolute Switching Field (Left) (kG)",
-    "Absolute Switching Field (Right) (kG)",
+    "Switching Field (Left) (kG)",
+    "Switching Field (Right) (kG)",
     "Relative Switching Field (kG)",
     "Exchange Bias (kG)",
-    "Maximum Field (kG)"
+    "Field Range (kG)"
 ]
 
 inner_data_file_header = [

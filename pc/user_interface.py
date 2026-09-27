@@ -263,7 +263,7 @@ class UserInterface(tkinter.Tk):
         self.canvas_main_fig = Figure(figsize=(6, 4), layout="constrained")     # layout="constrained" removes the margin
         self.canvas_main_ax = self.canvas_main_fig.add_subplot(111)
         self.canvas_main = FigureCanvasTkAgg(self.canvas_main_fig, master=self.frame_left)
-        self.update_canvas_main([], [])
+        self.update_canvas_main()
         self.canvas_main_toolbar = NavigationToolbar2Tk(self.canvas_main, self.frame_left)
         self.canvas_main_toolbar.update()
         self.canvas_main_wedget = self.canvas_main.get_tk_widget()
@@ -513,36 +513,31 @@ class UserInterface(tkinter.Tk):
 
     # Update canvas
 
-    def update_canvas_main(
-        self,
-        x_values: np.ndarray | list[float] = [],
-        y_values: np.ndarray | list[float] = [],
-        output_file_path: Path | str | None = None
-    ):
+    def update_canvas_main(self, output_file_path: Path | str | None = None):
 
         self.canvas_main_ax.clear()
-        self.canvas_main_ax.plot(x_values, y_values, color="black", marker='s', markerfacecolor='none', linewidth=1)
+        self.canvas_main_ax.plot(self.magnetic_field, self.amp_x, color="black", marker='s', markerfacecolor='none', linewidth=1)
         self.canvas_main_ax.set_xlabel("Magnetic Field (kG)")
         self.canvas_main_ax.set_ylabel("X")
         self.canvas_main_ax.grid()
         self.canvas_main_ax.minorticks_on()
         self.canvas_main_ax.grid(which='minor', linestyle=':', linewidth=0.5, color='lightgray')
 
+        self.canvas_main.draw()
+
         if output_file_path:
             self.canvas_main_fig.savefig(output_file_path, dpi=300, transparent=False, bbox_inches='tight')
 
-    def update_canvas_amp_y(
-        self,
-        x_values: np.ndarray | list[float] = [],
-        y_values: np.ndarray | list[float] = []
-    ):
+    def update_canvas_amp_y(self):
         self.canvas_amp_y_ax.clear()
-        self.canvas_amp_y_ax.plot(x_values, y_values, color="black", marker='s', markerfacecolor='none', linewidth=1)
+        self.canvas_amp_y_ax.plot(self.magnetic_field, self.amp_y, color="black", marker='s', markerfacecolor='none', linewidth=1)
         self.canvas_amp_y_ax.set_xlabel("Magnetic Field (kG)")
         self.canvas_amp_y_ax.set_ylabel("Y")
         self.canvas_amp_y_ax.grid()
         self.canvas_amp_y_ax.minorticks_on()
         self.canvas_amp_y_ax.grid(which='minor', linestyle=':', linewidth=0.5, color='lightgray')
+
+        self.canvas_amp_y.draw()
 
     def update_canvas_position(self):
 
@@ -592,6 +587,8 @@ class UserInterface(tkinter.Tk):
         self.canvas_switching_ax.minorticks_on()
         self.canvas_switching_ax.grid(which='minor', linestyle=':', linewidth=0.5, color='lightgray')
 
+        self.canvas_switching.draw()
+
         if output_file_path:
             self.canvas_switching_fig.savefig(output_file_path, dpi=300, transparent=False, bbox_inches='tight')
 
@@ -603,6 +600,8 @@ class UserInterface(tkinter.Tk):
         self.canvas_exchange_ax.grid()
         self.canvas_exchange_ax.minorticks_on()
         self.canvas_exchange_ax.grid(which='minor', linestyle=':', linewidth=0.5, color='lightgray')
+
+        self.canvas_exchange.draw()
 
         if output_file_path:
             self.canvas_exchange_fig.savefig(output_file_path, dpi=300, transparent=False, bbox_inches='tight')

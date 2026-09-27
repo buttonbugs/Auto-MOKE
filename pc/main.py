@@ -39,6 +39,7 @@ class AutoMOKE(UserInterface):
         wait_time = self.value_wait_time.get() / 1000
 
         # Register Intruments
+        # TODO: Get GPIB value from the comboboxes
         self.power_supply = KepcoPowerSupply()
         self.gaussmeter = LakeShore450()
         self.lockin_amplifier = SR830()
@@ -60,6 +61,7 @@ class AutoMOKE(UserInterface):
                         return
 
                 # ------------ Inner Iteration ------------
+                self.magnetic_field = []
                 self.amp_x = []
                 self.amp_y = []
                 for workfile_data_point in workfile_data:
@@ -81,7 +83,9 @@ class AutoMOKE(UserInterface):
                     if not self.is_running:
                         break
                     self.amp_y.append(self.lockin_amplifier.read(2)[0])
-                    print(self.amp_x[-1])
+
+                    self.update_canvas_main()
+                    self.update_canvas_amp_y()
 
                 if self.value_whether_to_pause.get():
                     break

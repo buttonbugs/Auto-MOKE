@@ -48,7 +48,7 @@ class AutoMOKE(UserInterface):
         # ------------ Outer Iteration ------------
         for point_index, data_point in enumerate(self.data_points):
 
-            if point_index >= self.input_start_edge.current():
+            if point_index >= self.input_start_point.current():
 
                 # Move to the data point position
                 self.move(*data_point)

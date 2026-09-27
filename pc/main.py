@@ -170,7 +170,8 @@ class AutoMOKE(UserInterface):
                         self.amp_y.append(amp_y_result)
 
                         for graph_file_path in graph_file_path_list:
-                            self.update_canvas_main(graph_file_path)
+                            graph_file_path_with_position = graph_file_path.with_stem(graph_file_path.stem + position_suffix)
+                            self.update_canvas_main(graph_file_path_with_position)
                         self.update_canvas_amp_y()
 
                         # TODO: Write data into inner files

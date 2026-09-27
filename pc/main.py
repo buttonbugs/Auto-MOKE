@@ -1,7 +1,21 @@
+'''
+Python Requirement:
+Python 3.13
+
+Installation:
+pip install tk
+pip install numpy
+pip install matplotlib
+pip install pyvisa
+pip install wakepy
+'''
+
 from user_interface import UserInterface
 from command_handler import CommandHandler
 from instrument_manager import *
 import threading
+
+from wakepy import keep     # Prevent the computer from sleeping
 
 class AutoMOKE(UserInterface):
 
@@ -47,48 +61,49 @@ class AutoMOKE(UserInterface):
         self.power_supply.output(ON)
 
         # ------------ Outer Iteration ------------
-        for point_index, data_point in enumerate(self.data_points):
+        with keep.running():
+            for point_index, data_point in enumerate(self.data_points):
 
-            if point_index >= self.input_start_point.current():
+                if point_index >= self.input_start_point.current():
 
-                # Move to the data point position
-                self.move(*data_point)
+                    # Move to the data point position
+                    self.move(*data_point)
 
-                # Wait until it reaches the opsition
-                while self.current_position.tolist() != data_point.tolist():
-                    time.sleep(0.01)
-                    if not self.is_running:
-                        return
+                    # Wait until it reaches the opsition
+                    while self.current_position.tolist() != data_point.tolist():
+                        time.sleep(0.01)
+                        if not self.is_running:
+                            return
 
-                # ------------ Inner Iteration ------------
-                self.magnetic_field = []
-                self.amp_x = []
-                self.amp_y = []
-                for workfile_data_point in workfile_data:
+                    # ------------ Inner Iteration ------------
+                    self.magnetic_field = []
+                    self.amp_x = []
+                    self.amp_y = []
+                    for workfile_data_point in workfile_data:
 
-                    if not self.is_running:
+                        if not self.is_running:
+                            break
+
+                        self.power_supply.write(workfile_data_point)
+                        time.sleep(wait_time)
+
+                        if not self.is_running:
+                            break
+                        self.magnetic_field.append(self.gaussmeter.read()[0])
+                        
+                        if not self.is_running:
+                            break
+                        self.amp_x.append(self.lockin_amplifier.read(1)[0])
+                        
+                        if not self.is_running:
+                            break
+                        self.amp_y.append(self.lockin_amplifier.read(2)[0])
+
+                        self.update_canvas_main()
+                        self.update_canvas_amp_y()
+
+                    if self.value_whether_to_pause.get():
                         break
-
-                    self.power_supply.write(workfile_data_point)
-                    time.sleep(wait_time)
-
-                    if not self.is_running:
-                        break
-                    self.magnetic_field.append(self.gaussmeter.read()[0])
-                    
-                    if not self.is_running:
-                        break
-                    self.amp_x.append(self.lockin_amplifier.read(1)[0])
-                    
-                    if not self.is_running:
-                        break
-                    self.amp_y.append(self.lockin_amplifier.read(2)[0])
-
-                    self.update_canvas_main()
-                    self.update_canvas_amp_y()
-
-                if self.value_whether_to_pause.get():
-                    break
 
         self.stop()
 

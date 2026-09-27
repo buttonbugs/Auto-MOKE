@@ -66,6 +66,8 @@ class AutoMOKE(UserInterface):
 
                 if point_index >= self.input_start_point.current():
 
+                    self.input_start_point.current(point_index)
+
                     # Move to the data point position
                     self.move(*data_point)
 

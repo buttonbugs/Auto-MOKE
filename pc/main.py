@@ -107,6 +107,9 @@ class AutoMOKE(UserInterface):
                         self.update_canvas_main()
                         self.update_canvas_amp_y()
 
+                        # TODO: Write data into files
+                        # TODO: Calculate switching field and exchange bias
+
                     if self.value_whether_to_pause.get():
                         break
 

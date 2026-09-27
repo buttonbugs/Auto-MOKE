@@ -53,10 +53,9 @@ class AutoMOKE(UserInterface):
         wait_time = self.value_wait_time.get() / 1000
 
         # Register Intruments
-        # TODO: Get GPIB value from the comboboxes
-        self.power_supply = KepcoPowerSupply()
-        self.gaussmeter = LakeShore450()
-        self.lockin_amplifier = SR830()
+        self.power_supply = KepcoPowerSupply(GPIB=self.input_power_supply.get())
+        self.gaussmeter = LakeShore450(GPIB=self.input_gaussmeter.get())
+        self.lockin_amplifier = SR830(GPIB=self.input_lockin_amp.get())
         self.power_supply.write(0)
         self.power_supply.output(ON)
 
@@ -76,6 +75,10 @@ class AutoMOKE(UserInterface):
                         time.sleep(0.01)
                         if not self.is_running:
                             return
+
+                    # Let the lock-in amplifier remove the initial noise
+                    self.lockin_amplifier.read()
+                    time.sleep(wait_time)
 
                     # ------------ Inner Iteration ------------
                     self.magnetic_field = []

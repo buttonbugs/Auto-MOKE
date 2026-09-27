@@ -553,9 +553,9 @@ class UserInterface(tkinter.Tk):
                 self.canvas_position_ax.clear()
                 self.canvas_position_ax.fill(self.vertices[:, 0], self.vertices[:, 1], facecolor='none', edgecolor='black', linewidth=1, label="Wafer")
                 self.canvas_position_ax.plot(self.data_points[:, 0], self.data_points[:, 1], color='blue', marker="x", markersize=4, linewidth=0.5, label="Path")
-                self.canvas_position_ax.axhline(y=self.current_position[1], color='green', linewidth=0.5)
-                self.canvas_position_ax.axvline(x=self.current_position[0], color='green', linewidth=0.5)
-                self.canvas_position_ax.scatter([self.current_position[0]], [self.current_position[1]], color='green', label="Current Position", s=10)
+                self.canvas_position_ax.axhline(y=self.current_position[1], color='red', linewidth=0.5)
+                self.canvas_position_ax.axvline(x=self.current_position[0], color='red', linewidth=0.5)
+                self.canvas_position_ax.scatter([self.current_position[0]], [self.current_position[1]], color='red', label="Current Position", s=16)
 
                 starting_index = self.input_start_point.current()
                 starting_position = self.data_points[starting_index]

@@ -68,6 +68,9 @@ class UserInterface(tkinter.Tk):
         self.points_per_column = 1
 
         self.setup_user_interface()
+        self.calculate_data_points()
+        self.update_canvas_row()
+        self.update_canvas_amp_y()
         self.refresh()
 
     """
@@ -121,6 +124,9 @@ class UserInterface(tkinter.Tk):
             self.data_points = data_points_2D.reshape(-1, data_points_2D.shape[2])
 
         self.update_canvas_position()
+        if hasattr(self, "input_start_edge"):
+            self.input_start_point['values'] = [f"Point {index}: {tuple(point)}" for index, point in enumerate(self.data_points.tolist())]
+            self.input_start_point.current(max(0, self.input_start_point.current()))
 
     def refresh(self):
 
@@ -344,12 +350,14 @@ class UserInterface(tkinter.Tk):
         self.label_points_per_row = tkinter.Label(self.frame_iteration_config, text="Data Points per Row", anchor="w")
         self.label_points_per_row.grid(row=7, column=0, columnspan=3, sticky="w")
         self.value_points_per_row = tkinter.IntVar(value=10)
+        self.value_points_per_row.trace_add("write", lambda *args: self.calculate_data_points())
         self.input_points_per_row = tkinter.Spinbox(self.frame_iteration_config, from_=1, to=500, increment=1, textvariable=self.value_points_per_row)
         self.input_points_per_row.grid(row=7, column=3, columnspan=3, sticky="ew")
 
         self.label_points_per_column = tkinter.Label(self.frame_iteration_config, text="Data Points per Column", anchor="w")
         self.label_points_per_column.grid(row=8, column=0, columnspan=3, sticky="w")
         self.value_points_per_column = tkinter.IntVar(value=1)
+        self.value_points_per_column.trace_add("write", lambda *args: self.calculate_data_points())
         self.input_points_per_column = tkinter.Spinbox(self.frame_iteration_config, from_=1, to=500, increment=1, textvariable=self.value_points_per_column)
         self.input_points_per_column.grid(row=8, column=3, columnspan=3, sticky="ew")
 
@@ -359,6 +367,7 @@ class UserInterface(tkinter.Tk):
         self.input_start_edge = ttk.Combobox(self.frame_iteration_config, values=self.input_start_edge_options, state="readonly")      # Setting state="readonly" prevents the user from typing their own custom text
         self.input_start_edge.grid(row=9, column=3, columnspan=3, sticky="ew")
         self.input_start_edge.current(0)
+        self.input_start_edge.bind("<<ComboboxSelected>>", lambda *args: self.calculate_data_points())
 
         self.label_motion_direction = tkinter.Label(self.frame_iteration_config, text="Sweeping Dirction", justify="left", anchor="w")
         self.label_motion_direction.grid(row=10, column=0, columnspan=3, sticky="w")
@@ -366,11 +375,13 @@ class UserInterface(tkinter.Tk):
         self.input_motion_direction = ttk.Combobox(self.frame_iteration_config, values=self.input_motion_direction_options, state="readonly")      # Setting state="readonly" prevents the user from typing their own custom text
         self.input_motion_direction.grid(row=10, column=3, columnspan=3, sticky="ew")
         self.input_motion_direction.current(0)
+        self.input_motion_direction.bind("<<ComboboxSelected>>", lambda *args: self.calculate_data_points())
 
         self.label_start_point = tkinter.Label(self.frame_iteration_config, text="Starting Data Point", justify="left", anchor="w")
         self.label_start_point.grid(row=11, column=0, columnspan=3, sticky="w")
         self.input_start_point = ttk.Combobox(self.frame_iteration_config, values=[], state="readonly")      # Setting state="readonly" prevents the user from typing their own custom text
         self.input_start_point.grid(row=11, column=3, columnspan=3, sticky="ew")
+        self.input_start_point.bind("<<ComboboxSelected>>", lambda *args: self.calculate_data_points())
 
         self.label_whether_to_pause = tkinter.Label(self.frame_iteration_config, text="Stop After Each Data Point", justify="left", anchor="w")
         self.label_whether_to_pause.grid(row=12, column=0, columnspan=3, sticky="w")
@@ -442,10 +453,6 @@ class UserInterface(tkinter.Tk):
         self.canvas_amp_y_wedget = self.canvas_amp_y.get_tk_widget()
         self.canvas_amp_y_wedget.pack(side="top", fill="both", expand=True)
 
-        self.update_canvas_position()
-        self.update_canvas_row()
-        self.update_canvas_amp_y()
-
     """
     ------------ Automatically Triggered Functions ------------
     These functions are triggered automatically by the events (not by the user) and are not placeholders.
@@ -503,7 +510,7 @@ class UserInterface(tkinter.Tk):
 
                 self.canvas_position_ax.clear()
                 self.canvas_position_ax.fill(self.vertices[:, 0], self.vertices[:, 1], facecolor='none', edgecolor='black', linewidth=1, label="Wafer")
-                self.canvas_position_ax.plot(self.data_points[:, 0], self.data_points[:, 1], color='blue', marker="o", linewidth=1, label="Path")
+                self.canvas_position_ax.plot(self.data_points[:, 0], self.data_points[:, 1], color='blue', marker="o", markersize=2, linewidth=0.5, label="Path")
                 self.canvas_position_ax.axhline(y=self.current_position[1], color='lightgray', linewidth=1, label="Current Position")
                 self.canvas_position_ax.axvline(x=self.current_position[0], color='lightgray', linewidth=1)
                 self.canvas_position_ax.set_xlabel("x")

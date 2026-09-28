@@ -595,11 +595,14 @@ class UserInterface(tkinter.Tk):
         output_file_path: Path | str | None = None
     ):
         num_of_data_point_taken = len(self.switching_field)
-        x_values = self.data_points[:num_of_data_point_taken,0]
-        y_values = self.data_points[:num_of_data_point_taken,1]
+        x_values = self.data_points[(self.input_start_point.current() - num_of_data_point_taken + 1) : self.input_start_point.current()+1,0]
+        y_values = self.data_points[(self.input_start_point.current() - num_of_data_point_taken + 1) : self.input_start_point.current()+1,1]
 
         switching_suffix = "_switching_field"
         exchange_suffix = "_exchange_bias"
+
+        self.canvas_switching_ax.clear()
+        self.canvas_exchange_ax.clear()
 
         if self.points_per_column > 1:
 
@@ -607,8 +610,14 @@ class UserInterface(tkinter.Tk):
 
         else:
 
-            self.canvas_switching_ax.clear()
-            self.canvas_switching_ax.plot(x_values, self.switching_field, color="black", marker='s', markerfacecolor='none', linewidth=1)
+            if num_of_data_point_taken > 1:
+
+                # Calculate linear regression
+                m, b = np.polyfit(x_values, self.switching_field, 1)
+                self.canvas_switching_ax.plot(x_values, m * x_values + b, color="orange", linewidth=2, label=f"Regression Line ($m={m:.3e}$)")
+                self.canvas_switching_ax.legend()
+
+            self.canvas_switching_ax.scatter(x_values, self.switching_field, color="blue", label="Data Points")
             self.canvas_switching_ax.set_xlabel("Postition")
             self.canvas_switching_ax.set_ylabel("Switching Field (kG)")
             self.canvas_switching_ax.grid()
@@ -625,8 +634,14 @@ class UserInterface(tkinter.Tk):
                     print("Cannot save the graph (switching). The file might be opened by other apps.")
 
             
-            self.canvas_exchange_ax.clear()
-            self.canvas_exchange_ax.plot(x_values, self.exchange_bias, color="black", marker='s', markerfacecolor='none', linewidth=1)
+            if num_of_data_point_taken > 1:
+
+                # Calculate linear regression
+                m, b = np.polyfit(x_values, self.exchange_bias, 1)
+                self.canvas_exchange_ax.plot(x_values, m * x_values + b, color="orange", linewidth=2, label=f"Regression Line ($m={m:.3e}$)")
+                self.canvas_exchange_ax.legend()
+
+            self.canvas_exchange_ax.scatter(x_values, self.exchange_bias, color="blue", label="Data Points")
             self.canvas_exchange_ax.set_xlabel("Postition")
             self.canvas_exchange_ax.set_ylabel("Exchange Bias (kG)")
             self.canvas_exchange_ax.grid()

@@ -499,7 +499,7 @@ class SR830:
             return eval(result), result
         except:
             print("read() Error")
-            return 0.0, ''
+            return (0.0, 0.0), ''
     def cleanup(self):
         self.instr.close()      # Close the session (Disconnect the instrument)
 

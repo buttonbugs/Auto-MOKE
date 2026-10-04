@@ -614,7 +614,7 @@ class UserInterface(tkinter.Tk):
 
         else:
 
-            if num_of_data_point_taken > 1:
+            if num_of_data_point_taken > 1 and False:   # Don't draw linear regression for now
 
                 # Calculate linear regression
                 m, b = np.polyfit(x_values, self.switching_field, 1)
@@ -638,7 +638,7 @@ class UserInterface(tkinter.Tk):
                     print("Cannot save the graph (switching). The file might be opened by other apps.")
 
             
-            if num_of_data_point_taken > 1:
+            if num_of_data_point_taken > 1 and False:   # Don't draw linear regression for now
 
                 # Calculate linear regression
                 m, b = np.polyfit(x_values, self.exchange_bias, 1)

@@ -147,7 +147,7 @@ class AutoMOKE(UserInterface):
 
                     # Wait until it reaches the position
                     while self.current_position.tolist() != data_point.tolist():
-                        time.sleep(0.01)
+                        time.sleep(0.1)
                         if not self.is_running:
                             return
                         else:

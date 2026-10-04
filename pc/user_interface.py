@@ -603,6 +603,8 @@ class UserInterface(tkinter.Tk):
 
         self.canvas_switching_ax.clear()
         self.canvas_exchange_ax.clear()
+        self.canvas_switching_ax.invert_xaxis()
+        self.canvas_exchange_ax.invert_xaxis()
 
         if self.points_per_column > 1:
 

@@ -570,9 +570,11 @@ class UserInterface(tkinter.Tk):
                 self.canvas_position_ax.scatter([self.current_position[0]], [self.current_position[1]], color='red', label="Current Position", s=16)
 
                 starting_index = self.input_start_point.current()
-                starting_position = self.data_points[starting_index]
-                next_position = self.data_points[min(starting_index + 1, len(self.data_points) - 1)]
-                self.canvas_position_ax.arrow(*starting_position, *((next_position - starting_position) / 2), width=1, head_width=40, head_length=40, color='orange', label="Starting Position")
+                if starting_index >=0:
+                    # Avoid index out of range
+                    starting_position = self.data_points[starting_index]
+                    next_position = self.data_points[min(starting_index + 1, len(self.data_points) - 1)]
+                    self.canvas_position_ax.arrow(*starting_position, *((next_position - starting_position) / 2), width=1, head_width=40, head_length=40, color='orange', label="Starting Position")
 
                 self.canvas_position_ax.set_xlabel("x")
                 self.canvas_position_ax.set_ylabel("y")

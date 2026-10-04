@@ -21,6 +21,7 @@ from tkinter import messagebox      # Yes/No message box
 import threading
 from pathlib import Path
 from datetime import datetime
+import numpy as np
 
 from wakepy import keep     # Prevent the computer from sleeping
 
@@ -126,18 +127,38 @@ class AutoMOKE(UserInterface):
 
                     self.input_start_point.current(point_index)
 
+                    # Move to a blocking position
+                    blocking_y = np.max(self.vertices.T[1]) + 100
+                    self.move(y=blocking_y)
+
+                    # Wait until it reaches the position
+                    while self.current_position[1] != blocking_y:
+                        time.sleep(0.1)
+                        if not self.is_running:
+                            return
+                        else:
+                            self.move(y=blocking_y)
+
+                    # Wait for the lock-in amplifier to refresh
+                    time.sleep(wait_time * 2)
+
                     # Move to the data point position
                     self.move(*data_point)
 
-                    # Wait until it reaches the opsition
+                    # Wait until it reaches the position
                     while self.current_position.tolist() != data_point.tolist():
                         time.sleep(0.01)
                         if not self.is_running:
                             return
+                        else:
+                            self.move(*data_point)
+
+                    # Wait for the lock-in amplifier to refresh
+                    time.sleep(2)
 
                     # Let the lock-in amplifier remove the initial noise
                     time.sleep(wait_time)
-                    self.lockin_amplifier.read()
+                    self.lockin_amplifier.read_two()
                     time.sleep(wait_time)
 
                     # ------------ Inner Iteration ------------

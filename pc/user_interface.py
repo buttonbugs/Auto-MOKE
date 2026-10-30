@@ -402,6 +402,10 @@ class UserInterface(tkinter.Tk):
         self.checkbox_whether_to_pause = tkinter.Checkbutton(self.frame_iteration_config, variable=self.value_whether_to_pause)
         self.checkbox_whether_to_pause.grid(row=12, column=3, columnspan=3, sticky="w")
 
+        # TODO: Add the following entries
+        # - Discard edge data points
+        # - Clearance, -1 represents not moving to clearance
+
         # Start / Stop Frame
         self.frame_stop = tkinter.Frame(self.frame_right, width=self.winfo_fpixels('1i') * 2)
         self.frame_stop.pack(side="left", fill="both")
@@ -522,7 +526,7 @@ class UserInterface(tkinter.Tk):
 
     # Update canvas
 
-    def update_canvas_main(self, output_file_path: Path | str | None = None):
+    def update_canvas_main(self):
 
         self.canvas_main_ax.clear()
         self.canvas_main_ax.plot(self.magnetic_field, self.amp_x, color="black", marker='s', markerfacecolor='none', linewidth=1)
@@ -534,12 +538,7 @@ class UserInterface(tkinter.Tk):
 
         self.canvas_main.draw()
 
-        if output_file_path:
-            try:
-                self.canvas_main_fig.savefig(output_file_path, dpi=300, transparent=False, bbox_inches='tight')
-
-            except:
-                print("Cannot save the graph (main). The file might be opened by other apps.")
+        return self.canvas_main_ax
 
     def update_canvas_amp_y(self):
         self.canvas_amp_y_ax.clear()
@@ -551,6 +550,8 @@ class UserInterface(tkinter.Tk):
         self.canvas_amp_y_ax.grid(which='minor', linestyle=':', linewidth=0.5, color='lightgray')
 
         self.canvas_amp_y.draw()
+
+        return self.canvas_amp_y_ax
 
     def update_canvas_position(self):
 
@@ -596,6 +597,9 @@ class UserInterface(tkinter.Tk):
         self,
         output_file_path: Path | str | None = None
     ):
+
+        # TODO: Draw color map
+
         num_of_data_point_taken = len(self.switching_field)
         x_values = self.data_points[(self.input_start_point.current() - num_of_data_point_taken + 1) : self.input_start_point.current()+1,0]
         y_values = self.data_points[(self.input_start_point.current() - num_of_data_point_taken + 1) : self.input_start_point.current()+1,1]
@@ -614,13 +618,6 @@ class UserInterface(tkinter.Tk):
 
         else:
 
-            if num_of_data_point_taken > 1 and False:   # Don't draw linear regression for now
-
-                # Calculate linear regression
-                m, b = np.polyfit(x_values, self.switching_field, 1)
-                self.canvas_switching_ax.plot(x_values, m * x_values + b, color="orange", linewidth=2, label=f"Regression Line ($m={m:.3e}$)")
-                self.canvas_switching_ax.legend()
-
             self.canvas_switching_ax.scatter(x_values, self.switching_field, color="blue", label="Data Points")
             self.canvas_switching_ax.set_xlabel("Postition")
             self.canvas_switching_ax.set_ylabel("Switching Field (kG)")
@@ -636,14 +633,6 @@ class UserInterface(tkinter.Tk):
                     self.canvas_switching_fig.savefig(switching_graph_path, dpi=300, transparent=False, bbox_inches='tight')
                 except:
                     print("Cannot save the graph (switching). The file might be opened by other apps.")
-
-            
-            if num_of_data_point_taken > 1 and False:   # Don't draw linear regression for now
-
-                # Calculate linear regression
-                m, b = np.polyfit(x_values, self.exchange_bias, 1)
-                self.canvas_exchange_ax.plot(x_values, m * x_values + b, color="orange", linewidth=2, label=f"Regression Line ($m={m:.3e}$)")
-                self.canvas_exchange_ax.legend()
 
             self.canvas_exchange_ax.scatter(x_values, self.exchange_bias, color="blue", label="Data Points")
             self.canvas_exchange_ax.set_xlabel("Postition")

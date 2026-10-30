@@ -201,10 +201,17 @@ class AutoMOKE(UserInterface):
                         self.amp_x.append(amp_x_result)
                         self.amp_y.append(amp_y_result)
 
-                        for graph_file_path in graph_file_path_list:
-                            graph_file_path_with_position = graph_file_path.with_stem(graph_file_path.stem + position_suffix)
-                            self.update_canvas_main(graph_file_path_with_position)
+                        self.update_canvas_main()
                         self.update_canvas_amp_y()
+
+                        # TODO: Move self.canvas_main_fig.savefig() to a new thread to prevent blocking the main thread
+                        for graph_file_path in graph_file_path_list:
+
+                            graph_file_path_with_position = graph_file_path.with_stem(graph_file_path.stem + position_suffix)
+                            try:
+                                self.canvas_main_fig.savefig(graph_file_path_with_position, dpi=300, transparent=False, bbox_inches='tight')
+                            except:
+                                print("Cannot save canvas_main_fig!")
 
                         # Write data into inner files
                         for data_file_path in data_file_path_list:

@@ -1,6 +1,26 @@
 # Automated Magneto-Optic Kerr Effect (MOKE) System
 
-## Hardware
+This repository includes the code for an automated Magneto-Optic Kerr Effect (MOKE) system.
+
+The repository is made up of two main parts. The [src/](/src/) folder includes the code that is run on an microcontroller (e.g., motor control, g-code parsing, etc.), which is written in `C++`. The [pc/](/pc/) folder includes the code that is run on the computer (e.g., user interface, experimental instrument communication, etc.), which is written in `Python`.
+
+## Optical Schematics
+
+![Optical Schematics](/README/optical_layout_schematics_real_original.jpg)
+
+### Paramters
+
+- **PEM Modulator:**
+    - **Retardation:** 0.5 wavelength
+    - **Modulator Frequency:** 50,077.93 Hz
+- **Laser:**
+    - **Wavelength:** 635.00 nm
+- [**PCX Lens:**](https://www.edmundoptics.com/p/250mm-diameter-x-250mm-fl-633nm-v-coat-pcx-lens/20058/)
+    - **Focal length (mm)**: 25.00 @ 587.6nm
+    - **Diameter (mm)**: 25.0 +0.0/-0.025
+    - **AR Coating**: Laser V-Coat (633nm)
+
+## Electronics
 
 - **Microcontroller:** Arduino UNO R3
 - **Motor Driver:** DQ542MA

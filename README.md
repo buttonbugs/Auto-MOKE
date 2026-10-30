@@ -16,9 +16,9 @@ The repository is made up of two main parts. The [src/](/src/) folder includes t
 - **Laser:**
     - **Wavelength:** 635.00 nm
 - [**PCX Lens:**](https://www.edmundoptics.com/p/250mm-diameter-x-250mm-fl-633nm-v-coat-pcx-lens/20058/)
-    - Focal length (mm): 25.00 @ 587.6nm
-    - Diameter (mm): 25.0 +0.0/-0.025
-    - AR Coating: Laser V-Coat (633nm)
+    - **Focal length (mm)**: 25.00 @ 587.6nm
+    - **Diameter (mm)**: 25.0 +0.0/-0.025
+    - **AR Coating**: Laser V-Coat (633nm)
 
 ## Electronics
 

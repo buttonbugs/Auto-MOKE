@@ -403,6 +403,7 @@ class UserInterface(tkinter.Tk):
         self.checkbox_whether_to_pause.grid(row=12, column=3, columnspan=3, sticky="w")
 
         # TODO: Add the following entries
+        # - Raster scan pattern: 0: unidirectional; 1: bidirectional
         # - Discard edge data points
         # - Clearance, -1 represents not moving to clearance
 

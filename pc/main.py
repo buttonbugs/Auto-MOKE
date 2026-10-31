@@ -241,7 +241,7 @@ class AutoMOKE(UserInterface):
                             data_file.write(f"{field_info.switching_field_right.item()}\t")
                             data_file.write(f"{field_info.switching_field_relative.item()}\t")
                             data_file.write(f"{field_info.exchange_bias.item()}\t")
-                            data_file.write(f"{field_info.field_range.item()}\t")
+                            data_file.write(f"{field_info.field_range.item()}")
                             data_file.write("\n")
 
                     # Append data to variables

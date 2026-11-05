@@ -185,18 +185,34 @@ class AutoMOKE(UserInterface):
                             return
 
                         self.power_supply.write(workfile_data_point)
-                        time.sleep(wait_time)
 
                         if not self.is_running:
                             return
 
+                        # Read lock-in amplifier
+                        amp_average_n = self.value_average_num.get()
+                        amp_x_results = []
+                        amp_y_results = []
+                        for i in range(amp_average_n):
+
+                            time.sleep(wait_time)
+                            amp_x_result, amp_y_result = self.lockin_amplifier.read_two()[0]
+
+                            amp_x_results.append(amp_x_result)
+                            amp_y_results.append(amp_y_result)
+
+                            if not self.is_running:
+                                return
+
+                        # Read magnetic field
                         magnetic_field_result = self.gaussmeter.read()[0]
                         self.magnetic_field.append(self.gaussmeter.read()[0])
 
                         if not self.is_running:
                             return
 
-                        amp_x_result, amp_y_result = self.lockin_amplifier.read_two()[0]
+                        amp_x_result = sum(amp_x_results) / amp_average_n
+                        amp_y_result = sum(amp_y_results) / amp_average_n
 
                         self.amp_x.append(amp_x_result)
                         self.amp_y.append(amp_y_result)

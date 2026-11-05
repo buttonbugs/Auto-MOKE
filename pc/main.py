@@ -109,9 +109,10 @@ class AutoMOKE(UserInterface):
         wait_time = self.value_wait_time.get() / 1000
 
         # Register Intruments
+        self.lockin_amplifier = SR830(GPIB=self.input_lockin_amp.get())
         self.power_supply = KepcoPowerSupply(GPIB=self.input_power_supply.get())
         self.gaussmeter = LakeShore450(GPIB=self.input_gaussmeter.get())
-        self.lockin_amplifier = SR830(GPIB=self.input_lockin_amp.get())
+        self.lockin_amplifier.set_time_constant(self.input_time_constant.current())
         self.power_supply.write(0)
         self.power_supply.output(ON)
 

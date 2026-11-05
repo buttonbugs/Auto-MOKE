@@ -437,6 +437,23 @@ class SR830:
         SR830: The Instrument
     """
 
+    TIME_CONSTANT_LIST = [
+        "10 µs",
+        "30 µs",
+        "100 µs",
+        "300 µs",
+        "1 ms",
+        "3 ms",
+        "10 ms",
+        "30 ms",
+        "100 ms",
+        "300 ms",
+        "1 s",
+        "3 s",
+        "10 s",
+        "30 s",
+    ]
+
     def __init__(self, GPIB = DEFAULT_GPIB_SR830, timeout = DEFAULT_TIME_OUT):
         self.instr = rm.open_resource(GPIB)
         self.instr.timeout = timeout
@@ -500,6 +517,17 @@ class SR830:
         except:
             print("read() Error")
             return (0.0, 0.0), ''
+
+    def set_time_constant(self, index: int = 10):
+        """
+        Read data from the instrument.
+
+        Args:
+            index (int): The corresponding index of `self.TIME_CONSTANT_LIST`. (e.g., The index 10 represent 1 second).
+        """
+
+        self.instr.write(f"OFLT {index}")
+
     def cleanup(self):
         self.instr.close()      # Close the session (Disconnect the instrument)
 

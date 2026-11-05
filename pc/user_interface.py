@@ -24,7 +24,7 @@ from matplotlib.figure import Figure
 from pathlib import Path
 
 # Instruments
-from instrument_manager import DEFAULT_GPIB_KEPCO, DEFAULT_GPIB_LAKESHORE450, DEFAULT_GPIB_SR830, rm
+from instrument_manager import DEFAULT_GPIB_KEPCO, DEFAULT_GPIB_LAKESHORE450, DEFAULT_GPIB_SR830, rm, SR830
 
 # Configuration
 import config
@@ -143,8 +143,20 @@ class UserInterface(tkinter.Tk):
 
     def refresh(self):
 
+        self.refresh_time_constant_list()
         self.refresh_GPIB_list()
         self.refresh_workfile_list()
+
+    def refresh_time_constant_list(self):
+
+        self.input_time_constant['values'] = SR830.TIME_CONSTANT_LIST
+
+        # Update default
+        if len(SR830.TIME_CONSTANT_LIST) > 0:
+            if config.default_time_constant_index < len(SR830.TIME_CONSTANT_LIST):
+                self.input_time_constant.current(config.default_time_constant_index)
+            else:
+                self.input_time_constant.current(len(SR830.TIME_CONSTANT_LIST) - 1)
 
     def refresh_GPIB_list(self):
 
@@ -253,16 +265,21 @@ class UserInterface(tkinter.Tk):
         self.input_wait_time = tkinter.Spinbox(self.frame_file, from_=0, to=9900, increment=100, textvariable=self.value_wait_time)
         self.input_wait_time.grid(row=3, column=3, sticky="nsew", padx=5)
 
+        self.label_time_constant = tkinter.Label(self.frame_file, text="Time constant", anchor="w")
+        self.label_time_constant.grid(row=2, column=4, sticky="nsew", padx=5)
+        self.input_time_constant = ttk.Combobox(self.frame_file, values=[], state="readonly")      # Setting state="readonly" prevents the user from typing their own custom text
+        self.input_time_constant.grid(row=3, column=4, sticky="nsew", padx=5)
+
         self.label_average_num = tkinter.Label(self.frame_file, text="# of averaging", anchor="w")
-        self.label_average_num.grid(row=2, column=4, sticky="nsew", padx=5)
+        self.label_average_num.grid(row=2, column=5, sticky="nsew", padx=5)
         self.value_average_num = tkinter.IntVar(value=1)
         self.input_average_num = tkinter.Spinbox(self.frame_file, from_=1, to=1000, increment=1, textvariable=self.value_average_num)
-        self.input_average_num.grid(row=3, column=4, sticky="nsew", padx=5)
+        self.input_average_num.grid(row=3, column=5, sticky="nsew", padx=5)
 
         self.label_workfile = tkinter.Label(self.frame_file, text="Workfile", anchor="w")
-        self.label_workfile.grid(row=2, column=5, sticky="nsew", padx=5)
+        self.label_workfile.grid(row=0, column=4, sticky="nsew", padx=5)
         self.input_workfile = ttk.Combobox(self.frame_file, values=[], state="readonly")      # Setting state="readonly" prevents the user from typing their own custom text
-        self.input_workfile.grid(row=3, column=5, sticky="nsew", padx=5)
+        self.input_workfile.grid(row=1, column=4, sticky="nsew", padx=5, pady=(0,10))
 
         self.label_refresh = tkinter.Label(self.frame_file, text="Refresh GPIB & workfile list", anchor="w")
         self.label_refresh.grid(row=0, column=5, sticky="nsew", padx=5)
@@ -492,6 +509,7 @@ class UserInterface(tkinter.Tk):
         self.input_gaussmeter.config(state=state)
         self.input_lockin_amp.config(state=state)
         self.input_wait_time.config(state=state)
+        self.input_time_constant.config(state=state)
         self.input_average_num.config(state=state)
         self.input_workfile.config(state=state)
         self.input_refresh.config(state=state)

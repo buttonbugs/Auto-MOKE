@@ -1,4 +1,4 @@
-Postion X (step)	Postion Y (step)	Time	File Name	Tester	Switching Field (Left) (kG)	Switching Field (Right) (kG)	Relative Switching Field (kG)	Exchange Bias (kG)	Field Range (kG)
+Postion X (step)	Postion Y (step)	Time	File Name	Tester	Switching Field (Left) (kG)	Switching Field (Right) (kG)	Relative Switching Field (kG)	Exchange Bias (kG)	Field Range (kG)	
 2243	58	2026-10-30 21:45:44	A686K_Mo_CFB(1.46)_MokePerp_2D_at_2243_58.txt	Mile	-0.03617069487872919	0.03682930512127081	0.036500000000000005	0.0003293051212708113	0.8	
 1741	39	2026-10-30 21:48:10	A686K_Mo_CFB(1.46)_MokePerp_2D_at_1741_39.txt	Mile	-0.01801221353585942	0.02593030423575395	0.021971258885806685	0.003959045349947265	0.8009999999999999	
 1240	20	2026-10-30 21:50:36	A686K_Mo_CFB(1.46)_MokePerp_2D_at_1240_20.txt	Mile	-0.019597540387622136	0.024948536764958087	0.02227303857629011	0.0026754981886679755	0.8	

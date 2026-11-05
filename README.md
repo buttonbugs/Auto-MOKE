@@ -57,7 +57,7 @@ The repository is made up of two main parts. The [src/](/src/) folder includes t
 
 ## Communication Protocol
 
-The communication between the Arduino UNO and the computer is through serial. It is a text-based communication (ASCII) with a baud rate is `115200`. The messages sent from the computer to the Arduino UNO use standard **g-code** syntax, while the messages sent from the Arduino UNO to the computer use `x,y` format (no space). Each mesage ends with a new line (`\n`).
+The communication between the Arduino UNO and the computer is through serial. It is a text-based communication (ASCII) with a baud rate is `115200`. The messages sent from the computer to the Arduino UNO use standard **g-code** syntax, while the messages sent from the Arduino UNO to the computer use `x,y` format (no space). Each message ends with a new line (`\n`).
 
 ### G-Code Table
 

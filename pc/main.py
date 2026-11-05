@@ -56,12 +56,11 @@ class AutoMOKE(UserInterface):
         self.command_callback_buffer_available = False
         self.command_handler = CommandHandler(callback=self.command_callback)
 
-        self.command_callback_checker_thread = threading.Thread(target=self.command_callback_checker, daemon=True)
-        self.command_callback_checker_thread.start()
+        # Register threading queue
+        self.after(1000, self.command_callback_checker)
 
         # Main loop
         self.mainloop()
-        print()
 
     def command_callback(self, current_x: int, current_y: int):
         self.command_callback_buffer = (current_x, current_y)
@@ -69,14 +68,13 @@ class AutoMOKE(UserInterface):
 
     def command_callback_checker(self):
 
-        # Wait for self.mainloop() to be started
-        time.sleep(1)
+        if self.command_callback_buffer_available:
+            self.command_callback_buffer_available = False
+            self.update_label_coordinate(*self.command_callback_buffer)
+            self.update_canvas_position()
 
-        while True:
-            if self.command_callback_buffer_available:
-                self.command_callback_buffer_available = False
-                self.update_label_coordinate(*self.command_callback_buffer)
-                self.update_canvas_position()
+        # Use self.after() recursion instead of while loop to avoid thread blocking
+        self.after(100, self.command_callback_checker)
 
     def moke_iteration(self):
 

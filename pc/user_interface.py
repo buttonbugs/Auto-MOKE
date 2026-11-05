@@ -432,9 +432,11 @@ class UserInterface(tkinter.Tk):
         stop_button_font = ('TkDefaultFont', 24)
         self.button_start = tkinter.Button(self.frame_stop, text="Start", font=stop_button_font, command=self.start)
         self.button_start.pack(side="top", fill="x")
+        self.bind('<Control-r>', lambda *args: self.start())
 
         self.button_stop = tkinter.Button(self.frame_stop, text="Stop", font=stop_button_font, command=self.stop, fg="red")
         self.button_stop.pack(side="top", fill="x")
+        self.bind("<Control-period>", lambda *args: self.stop())
 
         # Graph Frame
         self.frame_graphs = tkinter.Frame(self.frame_right)

@@ -223,9 +223,9 @@ class UserInterface(tkinter.Tk):
 
         # ------------ Left Frame ------------
 
-        self.label_file_naming = tkinter.Label(self.frame_left, text="""file naming convention: batch_material1_material2(thickness)_sample#_annealing time and temp_read time(denote r) _wait time(denote w)_step workfile(denote s)_test #
-        ie: A687A_Mo_CFB(1.58)_3_10m300C_r1_w2_s.5_#
-        if error is writing to power supply open ni max and try communicating with the power supply. if you cannot unplug and replug the blue usb that connects to the gpibs then try again""", justify="left", anchor="w")
+        self.label_file_naming = tkinter.Label(self.frame_left, text="""file naming convention: batch_material1_material2(thickness)_sample#_annealing time and temp_read time(denote r) _wait time(denote w)_step workfile(denote s)_test #"""
+            """\nie: A687A_Mo_CFB(1.58)_3_10m300C_r1_w2_s.5_#"""
+            """\nif error is writing to power supply open ni max and try communicating with the power supply. if you cannot unplug and replug the blue usb that connects to the gpibs then try again""", justify="left", anchor="w")
         self.label_file_naming.pack(side="top", fill="x")
 
         self.frame_file = tkinter.Frame(self.frame_left, borderwidth=1, relief=tkinter.SOLID)

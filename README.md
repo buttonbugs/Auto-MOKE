@@ -69,8 +69,6 @@ The principal measured quantity is the **in-phase voltage (X) returned by the lo
 
 By measuring this voltage as a function of the applied magnetic field, the system obtains the magneto-optical response of the sample.
 
----
-
 # 2. System Architecture
 
 The complete experimental platform consists of two major subsystems coordinated by a PC-based control application.
@@ -627,8 +625,6 @@ python pc/main.py
 
 Refer to the hardware documentation for additional wiring, configuration, and calibration instructions.
 
----
-
 # 10. Potential Applications and Future Development
 
 The automated MOKE platform provides a foundation for systematic investigation of magnetic materials and their spatially dependent responses.
@@ -636,21 +632,16 @@ The automated MOKE platform provides a foundation for systematic investigation o
 Potential applications include:
 
 - Spatially resolved magnetic characterization of thin films.
-- Magnetic hysteresis measurements at different sample positions.
+- Fully automated magnetic hysteresis measurements at selected sample coordinates.
 - Investigation of magnetic-field-dependent behavior.
 - Comparison of magnetic responses across different sample regions.
 - Automated and repeatable magneto-optical measurements.
 
 Potential future improvements include:
 
-- Automated two-dimensional magnetic response mapping.
-- Fully automated magnetic hysteresis measurements at selected sample coordinates.
-- Improved positioning calibration and mechanical stability.
 - Advanced signal processing and noise reduction.
 - Automated experimental data visualization and report generation.
 - Integration with additional characterization techniques.
-
----
 
 # 11. Contributors and Acknowledgments
 

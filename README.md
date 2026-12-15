@@ -675,6 +675,8 @@ Provided research supervision, laboratory facilities, and overall project suppor
 
 This project represents a collaborative effort combining experimental apparatus development, optical instrumentation, embedded systems, and software-based automation.
 
+<!-- TODO: Sponsorship -->
+
 # 12. License
 
 This project is currently unlicensed. The licensing terms are under review and will be determined in a future release.

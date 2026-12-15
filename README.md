@@ -584,7 +584,6 @@ The Arduino firmware uses the Arduino framework and does not require additional 
 Install the required Python packages:
 
 ```bash
-pip install tk
 pip install numpy
 pip install matplotlib
 pip install scikit-learn
@@ -603,12 +602,11 @@ The dependencies serve the following purposes:
 
 | Package    | Purpose                                                                       |
 | ---------- | ----------------------------------------------------------------------------- |
-| Tk         | Graphical user interface support.                                             |
 | NumPy      | Numerical calculations and data processing.                                   |
 | Matplotlib | Data visualization and plotting.                                              |
-| scikit-learn | Numerical calculations and data processing.                                   |
+| scikit-learn | Numerical calculations and data processing.                                 |
 | PyVISA     | Communication with GPIB measurement instruments.                              |
-| PySerial   | Communication with Arduino.                              |
+| PySerial   | Communication with Arduino.                                                   |
 | Wakepy     | Prevents the computer from entering sleep mode during automated measurements. |
 
 **Note:** Tkinter is included with many standard Python installations, although its availability depends on the operating system and Python distribution. Follow the appropriate installation procedure if it is not available in your environment.
@@ -695,6 +693,8 @@ This project represents a collaborative effort combining experimental apparatus 
 # 12. License
 
 This project is currently unlicensed. The licensing terms are under review and will be determined in a future release.
+
+<!-- The licensing model for this repository is currently under evaluation and remains to be determined. Please contact the repository maintainers regarding usage permissions until an official LICENSE file is published. -->
 
 <!-- This project is distributed under the [MIT License](LICENSE). -->
 

@@ -3,7 +3,6 @@ Python Requirement:
 Python 3.13
 
 Installation:
-pip install tk
 pip install numpy
 pip install matplotlib
 pip install pyvisa

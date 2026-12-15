@@ -6,7 +6,9 @@ Installation:
 pip install tk
 pip install numpy
 pip install matplotlib
+pip install scikit-learn
 pip install pyvisa
+pip install pyserial
 pip install wakepy
 '''
 

@@ -7,7 +7,7 @@
 <p align="center">
     <img src="https://img.shields.io/badge/Python%203.13-blue?logo=python" alt="Python 3.13">
     <img src="https://img.shields.io/badge/C%2B%2B-green?logo=cplusplus" alt="C++">
-    <img src="https://img.shields.io/badge/Arduino%20UNO%20R3-green?logo=arduino" alt="Arduino UNO R3">
+    <img src="https://img.shields.io/badge/Platform-Arduino%20UNO-green?logo=arduino" alt="Arduino UNO R3">
     <img src="https://img.shields.io/badge/Build-PlatformIO-orange?logo=platformio" alt="PlatformIO">
     <img src="https://img.shields.io/badge/Communication-GPIB%20%2F%20SCPI-lightgrey" alt="GPIB / SCPI">
     <img src="https://img.shields.io/badge/Motion%20Control-G--code-informational" alt="G-code">

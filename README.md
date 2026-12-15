@@ -2,21 +2,19 @@
 
 **An integrated experimental platform for automated magneto-optical measurements and spatial characterization of thin-film materials.**
 
-<p align="center">
-    <img src="README/optical_layout_schematics_real_original.jpg" width="85%" alt="Automated MOKE measurement system">
-</p>
+![Automated MOKE measurement system](README/optical_layout_schematics_real_original.jpg)
 
 <p align="center">
-<img src="https://img.shields.io/badge/Language-C%2B%2B-blue?logo=cplusplus" alt="C++">
-    <img src="https://img.shields.io/badge/Language-Python%203.13-blue?logo=python" alt="Python 3.13">
-    <img src="https://img.shields.io/badge/Platform-Arduino%20UNO%20R3-green?logo=arduino" alt="Arduino UNO R3">
+    <img src="https://img.shields.io/badge/Python%203.13-blue?logo=python" alt="Python 3.13">
+    <img src="https://img.shields.io/badge/C%2B%2B-green?logo=cplusplus" alt="C++">
+    <img src="https://img.shields.io/badge/Arduino%20UNO%20R3-green?logo=arduino" alt="Arduino UNO R3">
     <img src="https://img.shields.io/badge/Build-PlatformIO-orange?logo=platformio" alt="PlatformIO">
     <img src="https://img.shields.io/badge/Communication-GPIB%20%2F%20SCPI-lightgrey" alt="GPIB / SCPI">
-    <img src="https://img.shields.io/badge/Motion%20Control-G--code-informational" alt="G-code">    
+    <img src="https://img.shields.io/badge/Motion%20Control-G--code-informational" alt="G-code">
 </p>
 
 <p align="center">
-    <strong>Experimental Physics | Optical Instrumentation | Embedded Systems | Motion Control | Hardware-Software Integration</strong>
+    <strong>Experimental Physics | Optical Instrumentation |  Motion Control | Hardware-Software Integration</strong>
 </p>
 
 ## Overview
@@ -89,9 +87,7 @@ These components work together to acquire the magneto-optical response at each s
 
 ### Optical Measurement Setup
 
-<p align="center">
-    <img src="README/optical_layout_schematics_real_labeled.png" width="95%" alt="Optical schematic of the MOKE system">
-</p>
+![Optical schematic of the MOKE system](README/optical_layout_schematics_real_labeled.png)
 
 The optical system uses a 635 nm laser as its light source.
 
@@ -237,9 +233,7 @@ This architecture separates instrument communication from the user interface and
 
 ### Graphical User Interface
 
-<p align="center">
-    <img src="README/user_interface.png" width="90%" alt="Python graphical control interface">
-</p>
+![Python graphical control interface](README/user_interface.png)
 
 The graphical interface provides the computer-side controls for operating the experimental system.
 

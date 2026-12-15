@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-    <strong>Experimental Physics | Optical Instrumentation | Embedded Systems | Motion Control | Hardware-Software Integration\</strong>
+    <strong>Experimental Physics | Optical Instrumentation | Embedded Systems | Motion Control | Hardware-Software Integration</strong>
 </p>
 
 ## Overview
@@ -289,9 +289,108 @@ PyVISA is used to manage instrument communication, while SCPI commands provide t
 | KEPCO Power Supply        | GPIB      | SCPI     | `instrument_manager.py` |
 | Lake Shore 450 Gaussmeter | GPIB      | SCPI     | `instrument_manager.py` |
 
-## 4.2 PC-to-Arduino Communication: Serial / G-code
+## 4.2 PC-to-Arduino Communication: Serial / Custom G-code
 
-The PC communicates with the Arduino UNO R3 through a USB serial connection.
+The PC communicates with the Arduino UNO R3 through a USB serial connection at 115200 baud.
+
+The Arduino firmware implements a custom G-code parser in `serial_handler.cpp`, without relying on external G-code parsing or motion-control libraries.
+
+The supported commands include absolute positioning, relative positioning, coordinate reassignment, rapid movement, and feed-controlled movement.
+
+### Supported G-code Commands
+
+| Command   | Parameters    | Description                                                       |
+| -         | -             | -                                                                 |
+| `G0`      | X, Y, F       | Execute a rapid positioning movement.                             |
+| `G1`      | X, Y, F       | Execute a feed-controlled movement.                               |
+| `F`       | Feed rate     | Specify the movement feed rate at the end of a G0 or G1 command.  |
+| `G90`     | None          | Select absolute positioning mode.                                 |
+| `G91`     | None          | Select relative positioning mode.                                 |
+| `G92`     | X, Y          | Assign new coordinate values to the current physical position.    |
+
+| Parameters    | Example       | Unit              | Data type |
+| -             | -             | -                 | -         |
+| Coordinates   | X-10 Y5       | steps             | `int`     |
+| Feed rates    | F1000         | steps per second  | `int`     |
+
+### Command Examples
+
+```gcode
+G90
+G0 X100 Y50 F1000
+G1 X150 Y80 F300
+```
+
+The first command selects absolute positioning mode. The subsequent commands move the sample to the specified coordinates.
+
+Relative positioning can be selected using:
+
+```gcode
+G91
+G0 X10 Y-5 F500
+```
+
+The movement is then interpreted relative to the current sample position.
+
+The current physical position can also be assigned a new coordinate reference using `G92`. For example:
+
+```gcode
+G92 X0 Y0
+```
+
+This redefines the current position as the coordinate origin without requiring physical sample movement.
+
+### Custom Motion-Control Architecture
+
+Unlike conventional CNC controllers, this implementation is specifically designed for point-to-point sample positioning rather than coordinated machining paths.
+
+Two important design characteristics distinguish this implementation from conventional CNC-style G-code motion control.
+
+#### 1. Immediate Command Preemption (No Command Queue)
+
+The firmware does not maintain a queue of pending movement commands.
+
+When a new G-code command is received while the Arduino is still executing a previous movement, the new command immediately supersedes the ongoing movement. The controller then executes the newly received command without waiting for the previous movement to finish.
+
+This behavior is intentional. The primary objective of the positioning system is to reach the desired sample coordinates rather than follow a prescribed movement trajectory.
+
+Avoiding command buffering also makes manual positioning more convenient, particularly when commands are entered directly through a serial monitor.
+
+#### 2. Independent X/Y Axis Motion
+
+The two axes are controlled independently rather than through conventional coordinated linear interpolation.
+
+For each movement command:
+
+- Both axes can move simultaneously when both are commanded.
+- Each axis operates according to the specified feed rate.
+- The X and Y axes do not need to reach their target positions simultaneously.
+- The resulting movement trajectory is not necessarily a straight line.
+
+This approach avoids the computational overhead associated with coordinated trajectory calculations, such as calculating the combined movement distance using the Pythagorean theorem and determining individual axis velocities through trigonometric relationships.
+
+Instead, each motor operates independently at its commanded feed rate. This simplifies the firmware implementation and allows the motors to operate at their configured movement speeds.
+
+This architecture is appropriate for the intended application, where accurate positioning at the destination coordinates is more important than the trajectory taken between positions.
+
+### Software Motion Interruption
+
+The immediate command-preemption mechanism also allows an ongoing movement to be interrupted by issuing a new command.
+
+For example:
+
+```gcode
+G91
+G0 X0 Y0
+```
+
+The relative positioning mode is selected, followed by a zero-displacement movement command. Under the implemented command-preemption behavior, this replaces the ongoing movement and stops the commanded motion.
+
+This provides a convenient software-based method for interrupting sample movement during manual operation.
+
+**Note:** This functionality is a software motion-interruption mechanism, not a dedicated hardware emergency-stop system.
+
+### Communication Configuration
 
 The communication configuration is:
 
@@ -305,48 +404,7 @@ The communication configuration is:
 | G-code Parser     | Custom implementation    |
 | Parser Source     | [src/serial_handler.cpp](src/serial_handler.cpp) |
 
-The PC generates G-code commands corresponding to the desired X/Y sample coordinates.
-
-The Arduino receives and parses these commands, then controls the stepper motors through the DQ542MA drivers.
-
-### G-code Command Reference
-
-The following tables document the G-code commands and parameters supported by the custom firmware.
-
-| G-code    | Description                                   | G-code example            |
-| -         | -                                             | -                         |
-| G0        | Rapid move (Default feed rate (F) is 500)     | G0 X-10 Y5 F500           |
-| G1        | Slow move                                     | G1 X20 Y2 F500            |
-| G90       | Absolute mode ( default )                     | G90                       |
-| G91       | Relative mode                                 | G91                       |
-| G92       | Set current position as a new coordinate.     | G92 X0 Y0                 |
-
-| Parameter     | Example       | Unit              | Data type |
-| -             | -             | -                 | -         |
-| Coordinates   | X-10 Y5       | steps             | `int`     |
-| Feed rates    | F1000         | steps per second  | `int`     |
-
-**Communication example:**
-
-```text
-PC (Python)
-    |
-    | G-code over USB Serial (115200 baud)
-    |
-Arduino UNO R3
-    |
-    | Custom G-code parsing
-    |
-Motor Control Firmware (C++)
-    |
-    +-------------------+
-    |                   |
-DQ542MA Driver X    DQ542MA Driver Y
-    |                   |
-Stepper Motor X     Stepper Motor Y
-    |                   |
-Horizontal Motion   Vertical Motion
-```
+The controller does not implement homing, limit-switch detection, or motor enable/disable commands. Position coordinates are managed through the G-code positioning modes and coordinate reassignment commands.
 
 # 5. Optical Stability Improvement: PCX Lens Implementation
 
@@ -648,4 +706,4 @@ For technical questions, research discussions, or potential collaboration opport
 
 **Project Owner:** Mile Chen
 
-**Email:** milechen@arizona.edu
+**Email:** miller.chen2006@outlook.com

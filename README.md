@@ -107,17 +107,16 @@ The computer communicates with the lock-in amplifier through GPIB using SCPI com
 
 ### Major Optical Components
 
-| Component                    | Function                                                                             |
-| ---------------------------- | ------------------------------------------------------------------------------------ |
-| 635 nm Laser                 | Provides the optical excitation source.                                              |
-| First Polarizer              | Establishes the initial polarization state.                                          |
-| Photoelastic Modulator (PEM) | Periodically modulates the polarization state of the incident light.                 |
-| PEM 200                      | Drives and controls the photoelastic modulator.                                      |
-| Beam Splitter Cube           | Separates the incident and reflected optical paths.                                  |
-| Magnetic Sample              | Material under investigation.                                                        |
-| Second Polarizer (Analyzer)  | Converts polarization changes into detectable intensity variations.                  |
-| Photodiode                   | Converts optical intensity into an electrical signal.                                |
-| SR830 DSP Lock-In Amplifier  | Extracts the modulated optical signal and provides the in-phase voltage measurement. |
+| Component                     | Function                                                                              |
+| -                             | -                                                                                     |
+| 635 nm Laser                  | Provides the optical excitation source.                                               |
+| Neutral Density (ND) Filter   | Reduces the beam's intensity.                                                         |
+| First Polarizer               | Establishes the initial polarization state.                                           |
+| Photoelastic Modulator (PEM)  | Periodically modulates the polarization state of the incident light.                  |
+| Beam Splitter Cube            | Separates the incident and reflected optical paths.                                   |
+| Wafer Sample                  | Material under investigation.                                                         |
+| Second Polarizer (Analyzer)   | Converts polarization changes into detectable intensity variations.                   |
+| Photodiode                    | Converts optical intensity into an electrical signal.                                 |
 
 ### Magnetic-Field Generation and Monitoring
 

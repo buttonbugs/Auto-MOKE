@@ -646,10 +646,11 @@ Potential future improvements include:
 
 ### Software Development and Automation
 
-**Mile Chen** — Project Owner and Software/Automation Developer
+**Mile Chen** — Electronic Circuit Design and Software/Automation Development
 
 Responsible for the complete software development and implementation of the automated control system, including:
 
+- Electronic circuit design.
 - PC-side Python application and graphical user interface.
 - Arduino C++ firmware.
 - Custom G-code parser and serial communication.

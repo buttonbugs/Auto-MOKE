@@ -187,9 +187,7 @@ The software is divided into two independently developed components:
 
 The two components communicate through different interfaces and serve different purposes.
 
-<p align="center">
-    <img src="docs/images/software_architecture.png" width="90%" alt="Software architecture and communication interfaces">
-</p>
+![Software architecture and communication interfaces](/README/software_architecture.svg)
 
 ## 3.1 PC Application (Python)
 

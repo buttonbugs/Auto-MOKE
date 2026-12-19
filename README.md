@@ -93,7 +93,7 @@ The laser beam follows the optical path described below:
 
 1. The laser beam passes through the first polarizer, establishing its initial polarization state.
 2. The beam passes through a photoelastic modulator (PEM), which periodically modulates its polarization state. The PEM is driven by a PEM 200 controller.
-3. The beam reaches a beam splitter cube, which directs the incident beam toward the magnetic sample.
+3. The beam reaches a beam splitter cube, which directs the incident beam toward the wafer sample.
 4. The sample is positioned between two electromagnets and reflects the incident light.
 5. Due to the Magneto-Optical Kerr Effect, the polarization state of the reflected light is modified by the magnetization of the sample.
 6. The reflected beam returns to the beam splitter cube and is redirected toward the detection path.
@@ -120,11 +120,9 @@ The computer communicates with the lock-in amplifier through GPIB using SCPI com
 
 ### Magnetic-Field Generation and Monitoring
 
-<p align="center">
-    <img src="docs/images/electromagnet_sample_assembly.png" width="75%" alt="Electromagnet and sample assembly">
-</p>
+![Electromagnet and sample assembly](/README/electromagnet_sample_assembly.svg)
 
-The magnetic sample is positioned between two electromagnets, which generate the magnetic field required for MOKE measurements.
+The wafer sample is positioned between two electromagnets, which generate the magnetic field required for MOKE measurements.
 
 A KEPCO programmable power supply provides the electrical power for the electromagnets. The computer communicates with the power supply through GPIB using SCPI commands, allowing computer-controlled operation of the magnetic-field generation system.
 

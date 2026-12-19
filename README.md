@@ -140,9 +140,7 @@ At each sample position, the system acquires the lock-in amplifier's in-phase vo
 
 ## 2.2 Automated Sample Positioning System
 
-<p align="center">
-    <img src="docs/images/automated_sample_stage.png" width="85%" alt="Automated sample positioning mechanism">
-</p>
+![Automated sample positioning mechanism](/README/electronics_shelf_far_labeled.jpg)
 
 The automated positioning mechanism uses two stepper motors coupled to worm-gear-based motion tracks.
 
@@ -164,6 +162,8 @@ This convention also accommodates the laboratory's horizontally oriented sample-
 By controlling both motors, the system can automatically position the sample at different coordinates and perform spatially resolved measurements.
 
 ### Hardware Configuration
+
+![Electronics shelf](/README/electronics_shelf_labeled.jpg)
 
 The positioning system consists of:
 

@@ -423,30 +423,51 @@ All 155 measurements were successfully collected without optical signal loss dur
 
 # 6. Automated Measurement Workflow
 
-The measurement workflow coordinates the measurement system and automated sample positioning system.
+The Python application coordinates sample positioning and MOKE data acquisition. The workflow consists of an outer loop over sample coordinates and an inner loop that performs measurements at each position.
 
-The measurement instruments operate together to acquire the magnetic-field-dependent optical response at each sample position. The positioning subsystem moves the sample after the measurement sequence at the current position has been completed.
+```mermaid
+sequenceDiagram
+    autonumber
+    actor User
+    participant PC as Python GUI
+    participant Arduino
+    participant Motors as Stepper Motors
+    participant Instruments as Measurement Instruments
 
-<p align="center">
-    <img src="docs/images/automated_measurement_workflow\.png" width="90%" alt="Automated MOKE measurement workflow">
-</p>
+    PC->>Arduino: Initialize positioning system
+    User->>PC: Configure measurement parameters
+    User->>PC: Start the automation
+    PC->>Instruments: Initialize instruments via GPIB/SCPI
 
-The general workflow is:
+    loop Each sample coordinate
 
-1. Initialize the PC application and establish communication with the measurement instruments.
-2. Establish serial communication with the Arduino UNO R3.
-3. Initialize the sample positioning system and establish the starting sample coordinates.
-4. Position the sample at the desired X/Y coordinate.
-5. Apply or vary the magnetic field using the KEPCO Power Supply.
-6. Monitor the applied magnetic field using the Lake Shore 450 Gaussmeter.
-7. Acquire the in-phase voltage (X) from the SR830 Lock-In Amplifier.
-8. Record the corresponding magnetic-field and optical measurement data.
-9. Complete the magnetic-field measurement sequence at the current sample position.
-10. Send the next positioning command to the Arduino.
-11. Move the sample to the next X/Y coordinate.
-12. Repeat the measurement procedure across the selected sample region.
+        PC->>Arduino: Send G-code positioning command
+        Arduino->>Motors: Execute X/Y movement
+        Arduino-->>PC: Return current coordinates
 
-This approach enables automated acquisition of magnetic-field-dependent MOKE measurements at multiple sample locations.
+        loop Magnetic-field sweep at current position
+
+            PC->>Instruments: Set magnetic field
+            PC->>PC: Waiting time
+
+            PC->>Instruments: Acquire MOKE signal
+            Instruments-->>PC: Return lock-in voltage X
+
+            Instruments-->>PC: Return measured field
+
+            PC->>PC: Process and save measurement data
+            PC-->>User: Display and save measurement results
+
+        end
+
+        PC->>PC: Analyze switching field and exchange bias
+        PC-->>User: Display and save switching field and exchange bias
+
+    end
+
+```
+
+The system completes the magnetic-field sweep at each sample coordinate before proceeding to the next position. This process continues until all specified sample coordinates have been measured.
 
 # 7. Hardware and Electrical Documentation
 

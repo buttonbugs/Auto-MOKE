@@ -669,11 +669,11 @@ This project represents a collaborative effort combining experimental apparatus 
 
 # 12. License
 
-This project is currently unlicensed. The licensing terms are under review and will be determined in a future release.
+<!-- This project is currently unlicensed. The licensing terms are under review and will be determined in a future release. -->
 
 <!-- The licensing model for this repository is currently under evaluation and remains to be determined. Please contact the repository maintainers regarding usage permissions until an official LICENSE file is published. -->
 
-<!-- This project is distributed under the [MIT License](LICENSE). -->
+This project is distributed under the [MIT License](LICENSE).
 
 # Contact
 

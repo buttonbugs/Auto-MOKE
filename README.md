@@ -45,8 +45,6 @@ An additional optical modification using a plano-convex (PCX) lens was developed
 - **Optical detection stabilization:** PCX lens implementation to reduce sensitivity to reflected-beam angular deviations.
 - **Modular software architecture:** Separate modules for motor control, instrument communication, command handling, user interface, and data analysis.
 
-
-
 # 1. Background: Magneto-Optical Kerr Effect (MOKE)
 
 The Magneto-Optical Kerr Effect is a magneto-optical phenomenon in which the polarization state of light changes upon reflection from a magnetized material.
@@ -197,16 +195,16 @@ It coordinates instrument communication, sample positioning, measurement executi
 
 The main software modules are:
 
-| File                    | Description                                                                       |
-| ----------------------- | --------------------------------------------------------------------------------- |
-| `main.py`               | Main application entry point.                                                     |
-| `user_interface.py`     | Defines the graphical user interface.                                             |
-| `control_panel.py`      | Implements the control panel for motor positioning.                           |
-| `command_handler.py`    | Handles command generation and communication with the Arduino positioning system. |
-| `instrument_manager.py` | Manages communication with GPIB instruments using PyVISA and SCPI commands.       |
-| `data_analysis.py`      | Handles measurement data analysis (e.g., exchange bias and switching field calculation).                                                |
-| `config.py`             | Stores application configuration parameters.                                      |
-| `config_example.py`     | Provides an example for `config.py`.                                           |
+| File                      | Description                                                                               |
+| -                         | -                                                                                         |
+| `main.py`                 | Main application entry point.                                                             |
+| `user_interface.py`       | Defines the graphical user interface.                                                     |
+| `control_panel.py`        | An optional self-contained control panel user interface for motor positioning.            |
+| `command_handler.py`      | Handles command generation and communication with the Arduino positioning system.         |
+| `instrument_manager.py`   | Manages communication with GPIB instruments using PyVISA and SCPI commands.               |
+| `data_analysis.py`        | Handles measurement data analysis (e.g., exchange bias and switching field calculation).  |
+| `config.py`               | Stores application configuration parameters.                                              |
+| `config_example.py`       | Provides an example for `config.py`.                                                      |
 
 ### Instrument Communication: PyVISA
 

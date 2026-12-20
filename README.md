@@ -653,4 +653,4 @@ For technical questions, research discussions, or potential collaboration opport
 
 **Owner:** [Mile Chen](https://github.com/buttonbugs)
 
-**Email:** chen.mile@outlook.com
+**Email:** mile_chen@outlook.com

@@ -71,9 +71,7 @@ By measuring this voltage as a function of the applied magnetic field, the syste
 
 The complete experimental platform consists of two major subsystems coordinated by a PC-based control application.
 
-<p align="center">
-    <img src="docs/images/system_architecture.png" width="95%" alt="Overall system architecture">
-</p>
+![Overall system architecture](/README/system_architecture.svg)
 
 ## 2.1 Measurement System
 

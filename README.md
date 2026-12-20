@@ -465,13 +465,12 @@ sequenceDiagram
             PC->>Gaussmeter: Read magnetic field
             Gaussmeter-->>PC: Return magnetic field
 
-            PC->>PC: Process and save measurement data
-            PC-->>User: Display and save measurement results
+            PC-->>User: Plot hysteresis loop
 
         end
 
         PC->>PC: Analyze switching field and exchange bias
-        PC-->>User: Display and save switching field and exchange bias
+        PC-->>User: Plot switching field and exchange bias vs position
 
     end
 

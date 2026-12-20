@@ -475,6 +475,7 @@ sequenceDiagram
     end
 
 ```
+_**Figure 9.** Automated measurement sequence diagram._
 
 The system completes the magnetic-field sweep at each sample coordinate before proceeding to the next position. This process continues until all specified sample coordinates have been measured.
 

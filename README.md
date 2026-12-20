@@ -73,6 +73,8 @@ The complete experimental platform consists of two major subsystems coordinated 
 
 ![Overall system architecture](/README/system_architecture.svg)
 
+_**Figure 1.** Overall architecture of the automated MOKE measurement system, showing the measurement and sample-positioning subsystems._
+
 ## 2.1 Measurement System
 
 The measurement system integrates the optical MOKE setup, magnetic-field generation, and magnetic-field monitoring.
@@ -82,6 +84,8 @@ These components work together to acquire the magneto-optical response at each s
 ### Optical Measurement Setup
 
 ![Optical schematic of the MOKE system](README/optical_layout_schematics_real_labeled.png)
+
+_**Figure 2.** Optical layout of the MOKE measurement setup, illustrating the laser path through the polarizers, photoelastic modulator, beam splitter, sample, and photodetector._
 
 The optical system uses a 635 nm laser as its light source.
 
@@ -118,6 +122,8 @@ The computer communicates with the lock-in amplifier through GPIB using SCPI com
 
 ![Electromagnet and sample assembly](/README/electromagnet_sample_assembly.svg)
 
+_**Figure 3.** Electromagnet configuration for applying a magnetic field to the thin-film sample during MOKE measurements._
+
 The wafer sample is positioned between two electromagnets, which generate the magnetic field required for MOKE measurements.
 
 A KEPCO programmable power supply provides the electrical power for the electromagnets. The computer communicates with the power supply through GPIB using SCPI commands, allowing computer-controlled operation of the magnetic-field generation system.
@@ -137,6 +143,8 @@ At each sample position, the system acquires the lock-in amplifier's in-phase vo
 ## 2.2 Automated Sample Positioning System
 
 ![Automated sample positioning mechanism](/README/electronics_shelf_combined_labeled.png)
+
+_**Figure 4.** Sample-positioning subsystem, consisting of two stepper motors, DQ542MA drivers, and worm gear tracks for automated X–Y positioning._
 
 The automated positioning mechanism uses two stepper motors coupled to worm-gear-based motion tracks.
 
@@ -185,6 +193,8 @@ The two components communicate through different interfaces and serve different 
 
 ![Software architecture and communication interfaces](/README/software_architecture.svg)
 
+_**Figure 5.** Software architecture and communication interfaces_
+
 ## 3.1 PC Application (Python)
 
 The PC application is developed in Python 3.13 and uses Tkinter to provide a graphical user interface for experimental operation.
@@ -221,6 +231,8 @@ This architecture separates instrument communication from the user interface and
 ### Graphical User Interface
 
 ![Python graphical control interface](README/user_interface.png)
+
+_**Figure 6.** Python graphical control interface_
 
 The graphical interface provides the computer-side controls for operating the experimental system.
 
@@ -401,7 +413,7 @@ An automated MOKE measurement was performed across a **5 cm region of the sample
 
 ![Magnetic switching field as a function of sample X position, measured at 155 equally spaced positions](/pc/example_data/A686K_Mo_CFB(1.46)_MokePerp_switching_field.png)
 
-*Figure X. Magnetic switching field versus sample X position across a 5 cm region.*
+_**Figure 8.** Magnetic switching field versus sample X position across a 5 cm region._
 
 All 155 measurements were successfully collected without optical signal loss during sample repositioning, demonstrating the effectiveness of the PCX lens modification.
 

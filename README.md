@@ -401,6 +401,10 @@ The controller does not implement homing, limit-switch detection, or motor enabl
 
 ## 5. Optical Stability Improvement: PCX Lens Implementation
 
+![Beam displacement caused by mechanical angular instability and its solution](/README/beam_displacement_problem.svg)
+
+_**Figure 7.** Beam displacement caused by mechanical angular instability and its solution. (a) Without the PCX lens, the beam was moved outside the detection area due to the wobble. (b) The PCX lens focuses the incoming beam onto the detector._
+
 The original worm gear tracks introduced approximately **0.1° of angular wobble**, causing the reflected laser spot to shift by up to **2.5 mm** at the photodiode. This occasionally moved the beam outside the detector's active area, interrupting measurements.
 
 To address this, a **plano-convex (PCX) lens** was installed between the second polarizer and the photodiode, with the detector positioned at the lens's back focal plane. The lens focuses the incoming beam onto the detector, reducing the effect of angular deviations on the spot position.

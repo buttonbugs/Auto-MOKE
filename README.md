@@ -289,7 +289,7 @@ The supported commands include absolute positioning, relative positioning, coord
 | `G91`     | None          | Select relative positioning mode.                                 |
 | `G92`     | X, Y          | Assign new coordinate values to the current physical position.    |
 
-| Parameters    | Example       | Unit              | Data type |
+| Parameters    | Examples      | Unit              | Data type |
 | -             | -             | -                 | -         |
 | Coordinates   | X-10 Y5       | steps             | `int`     |
 | Feed rates    | F1000         | steps per second  | `int`     |
@@ -387,69 +387,23 @@ The communication configuration is:
 
 The controller does not implement homing, limit-switch detection, or motor enable/disable commands. Position coordinates are managed through the G-code positioning modes and coordinate reassignment commands.
 
-# 5. Optical Stability Improvement: PCX Lens Implementation
+## 5. Optical Stability Improvement: PCX Lens Implementation
 
-One of the engineering challenges encountered during the development of this system was maintaining stable optical detection during automated sample positioning.
+The original worm gear tracks introduced approximately **0.1° of angular wobble**, causing the reflected laser spot to shift by up to **2.5 mm** at the photodiode. This occasionally moved the beam outside the detector's active area, interrupting measurements.
 
-## 5.1 The Problem: Angular Instability and Beam Displacement
+To address this, a **plano-convex (PCX) lens** was installed between the second polarizer and the photodiode, with the detector positioned at the lens's back focal plane. The lens focuses the incoming beam onto the detector, reducing the effect of angular deviations on the spot position.
 
-Although the worm-gear-based positioning mechanism provides automated sample movement, small angular fluctuations occur during motor-driven positioning.
+This simple modification significantly improved optical stability without requiring a more expensive mechanical positioning stage.
 
-The angular instability is approximately 0.1°, which is difficult to observe visually.
+### 5.1 Experimental Results
 
-However, even such a small angular deviation can produce considerable displacement of the reflected laser beam after propagation over the relatively long optical path between the sample and photodiode.
+An automated MOKE measurement was performed across a **5 cm region of the sample**, covering **155 equally spaced positions** along the X direction.
 
-In the original optical configuration, the resulting beam displacement could reach approximately **2.5 mm**.
+![Magnetic switching field as a function of sample X position, measured at 155 equally spaced positions](/pc/example_data/A686K_Mo_CFB(1.46)_MokePerp_switching_field.png)
 
-When the laser spot moved outside the active detection area of the photodiode, the optical signal could no longer be reliably acquired.
+*Figure X. Magnetic switching field versus sample X position across a 5 cm region.*
 
-This presented a significant challenge for automated measurements because the detector could not consistently collect the reflected beam throughout the sample positioning range.
-
-<p align="center">
-    <img src="docs/images/beam_displacement_problem.png" width="85%" alt="Beam displacement caused by mechanical angular instability">
-</p>
-
-## 5.2 The Solution: Plano-Convex (PCX) Lens
-
-Rather than replacing the existing mechanical positioning system with a more expensive motion stage, an optical solution was developed and implemented.
-
-A plano-convex (PCX) lens was introduced between the second polarizer and the photodiode.
-
-The photodiode was positioned at the back focal plane of the lens.
-
-For approximately collimated incident beams, the focal-plane displacement caused by a small change in beam direction can be approximated by:
-
-```math
-\Delta x \approx f\Delta\theta
-```
-
-where:
-
-- $\Delta x$ is the displacement of the focused laser spot.
-- $f$ is the focal length of the lens.
-- $\Delta\theta$ is the angular deviation of the incoming beam in radians.
-
-By placing the photodiode at the focal plane, the lens significantly reduces the sensitivity of the detected spot position to small angular variations.
-
-<p align="center">
-    <img src="docs/images/pcx_lens_optical_solution.png" width="85%" alt="PCX lens focusing principle">
-</p>
-
-## 5.3 Experimental Results
-
-The PCX lens implementation successfully resolved the beam-position instability problem.
-
-After introducing the lens, the reflected laser beam remained within the active detection area of the photodiode during automated sample positioning.
-
-This eliminated the detector dropouts previously encountered during sample movement and enabled more reliable automated measurements.
-
-Importantly, this solution improved the performance of the existing mechanical system without requiring replacement of the motorized positioning tracks.
-
-**The PCX lens modification demonstrates how an optical engineering solution can compensate for practical mechanical limitations in an integrated experimental system.**
-
-<p align="center">
-    <img src="docs/images/pcx_lens_before_after.png" width="90%" alt="Optical detection before and after PCX lens implementation">
-</p>
+All 155 measurements were successfully collected without optical signal loss during sample repositioning, demonstrating the effectiveness of the PCX lens modification.
 
 # 6. Automated Measurement Workflow
 

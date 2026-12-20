@@ -429,31 +429,41 @@ The Python application coordinates sample positioning and MOKE data acquisition.
 sequenceDiagram
     autonumber
     actor User
-    participant PC as Python GUI
-    participant Arduino
+    participant PC as PC (Python)
+    participant Instruments as Instruments
+    participant KEPCO as KEPCO Power Supply
+    participant Lockin as Lock-In Amplifier
+    participant Gaussmeter as Gaussmeter
+    participant Arduino as Arduino (C++)
     participant Motors as Stepper Motors
-    participant Instruments as Measurement Instruments
 
     PC->>Arduino: Initialize positioning system
     User->>PC: Configure measurement parameters
-    User->>PC: Start the automation
-    PC->>Instruments: Initialize instruments via GPIB/SCPI
+    User->>PC: Start measurement
+    PC->>KEPCO: Initialize KEPCO Power Supply GPIB
+    PC->>Lockin: Initialize SR830 Lock-In Amplifier GPIB
+    PC->>Gaussmeter: Initialize Lake Shore 450 Gaussmeter GPIB
 
     loop Each sample coordinate
 
         PC->>Arduino: Send G-code positioning command
         Arduino->>Motors: Execute X/Y movement
-        Arduino-->>PC: Return current coordinates
+        Arduino->>PC: Return current coordinates
 
         loop Magnetic-field sweep at current position
 
-            PC->>Instruments: Set magnetic field
-            PC->>PC: Waiting time
+            PC->>KEPCO: Set magnetic field
 
-            PC->>Instruments: Acquire MOKE signal
-            Instruments-->>PC: Return lock-in voltage X
+            loop Averaging lock-in amplifier results
 
-            Instruments-->>PC: Return measured field
+                PC->>PC: Waiting time
+                PC->>Lockin: Read voltage
+                Lockin->>PC: Return voltage
+
+            end
+
+            PC->>Gaussmeter: Read magnetic field
+            Gaussmeter-->>PC: Return magnetic field
 
             PC->>PC: Process and save measurement data
             PC-->>User: Display and save measurement results

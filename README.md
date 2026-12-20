@@ -681,6 +681,6 @@ For technical questions, research discussions, or potential collaboration opport
 
 **Repository:** https://github.com/buttonbugs/Auto-MOKE
 
-**Project Owner:** Mile Chen
+**Owner:** [Mile Chen](https://github.com/buttonbugs)
 
-**Email:** miller.chen2006@outlook.com
+**Email:** chen.mile@outlook.com
